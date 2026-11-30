@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>体能与综合素质训练计划</title>
+<style>
+  :root {
+    --ink: #0F172A;
+    --ink-sub: #334155;
+    --ink-muted: #64748B;
+    --bg-canvas: #EEF3FA;
+    --paper: #FFFFFF;
+    --navy: #0F172A;
+    --accent: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --teal: #0F766E;
+    --teal-soft: #CCFBF1;
+    --emerald: #059669;
+    --emerald-soft: #ECFDF5;
+    --border: #CBD5E1;
+    --border-light: #E2E8F0;
+    --zebra: #F6F9FD;
+    --font-serif: "Source Han Serif CN Heavy", "思源宋体 CN Heavy", "Noto Serif SC", "STSong", serif;
+    --font-sans: "Microsoft YaHei", "微软雅黑", "Noto Sans SC", "Segoe UI", sans-serif;
+    --font-num: "Bahnschrift", "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    /* 精细建筑网格 + 渐变氛围底纹 */
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.08) 0%, transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(217, 119, 6, 0.08) 0%, transparent 44%),
+      radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 22px 22px;
+    background-attachment: fixed;
+  }
+
+  .doc-shell {
+    max-width: 860px;
+    margin: 28px auto 56px auto;
+    padding: 0 16px;
+  }
+
+  .sheet {
+    position: relative;
+    background: linear-gradient(180deg, #F4F7FC 0%, #FFFFFF 120px, #FFFFFF 100%);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    border: 1px solid #DCE4EF;
+    padding: 34px 42px 28px 42px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  /* 顶部双色饰带 */
+  .sheet::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #0F172A 0%, #0F172A 72%, #D97706 72%, #D97706 100%);
+  }
+
+  /* 第1页封面底纹与装饰框 */
+  .cover-sheet {
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(circle at 86% 82%, rgba(29, 78, 216, 0.09) 0%, rgba(29, 78, 216, 0) 48%),
+      repeating-linear-gradient(135deg, rgba(203, 213, 225, 0.14) 0px, rgba(203, 213, 225, 0.14) 1px, transparent 1px, transparent 14px),
+      linear-gradient(135deg, #EEF3FA 0%, #F8FAFC 100%);
+  }
+
+  .hero-banner {
+    position: relative;
+    background-color: #0F172A;
+    background-image:
+      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 8px),
+      linear-gradient(135deg, #0F172A 0%, #172554 70%, #1E3A8A 100%);
+    border-top: 5px solid #F59E0B;
+    border-left: 7px solid #3B82F6;
+    border-radius: 10px;
+    padding: 34px 36px 30px 36px;
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  }
+
+  .hero-kicker {
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #FCD34D;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 900;
+    margin: 0 0 14px 0;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+    line-height: 1.2;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 700;
+    color: #E2E8F0;
+    letter-spacing: 0.04em;
+  }
+
+  /* 目录页 */
+  .toc-heading {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 6px 0 18px 0;
+    padding: 4px 0 8px 14px;
+    border-left: 6px solid var(--amber);
+    border-bottom: 2.5px solid var(--navy);
+  }
+
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .toc-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--accent);
+    background: #FFFFFF;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .toc-row:nth-child(even) {
+    background: #EEF4FB;
+  }
+
+  .toc-row:hover {
+    transform: translateX(3px);
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.10);
+    border-color: #93C5FD;
+  }
+
+  .toc-num {
+    font-family: var(--font-num);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--amber);
+    min-width: 28px;
+  }
+
+  .toc-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .toc-dots {
+    flex: 1;
+    border-bottom: 1.5px dotted #CBD5E1;
+    margin: 0 8px;
+    height: 1px;
+  }
+
+  .toc-page {
+    font-family: var(--font-num);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .quick-dock {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quick-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: filter 0.15s ease;
+  }
+  .quick-pill:hover { filter: brightness(0.95); }
+  .pill-a { background: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+  .pill-b { background: #CCFBF1; color: #115E59; border-color: #5EEAD4; }
+  .pill-c { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+  .quick-sep { color: #94A3B8; font-weight: 700; }
+
+  /* 章节标题与返回目录 */
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    background: #EAF0F8;
+    border-left: 6px solid var(--amber);
+    border-bottom: 2.5px solid var(--navy);
+    padding: 8px 14px 7px 14px;
+    margin: 0 0 6px 0;
+    border-radius: 0 6px 0 0;
+  }
+
+  .sec-num {
+    font-family: var(--font-num);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--amber);
+  }
+
+  .sec-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 0;
+  }
+
+  .back-row {
+    text-align: right;
+    margin-bottom: 10px;
+  }
+
+  .back-toc {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1E40AF;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 2px 9px;
+    border-radius: 5px;
+    text-decoration: none;
+  }
+  .back-toc:hover { background: #DBEAFE; }
+
+  .sub-title {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    font-weight: 900;
+    color: var(--navy);
+    background: #ECF2F9;
+    border-left: 5px solid var(--accent);
+    padding: 5px 12px;
+    margin: 16px 0 8px 0;
+    border-radius: 0 5px 5px 0;
+  }
+  .sub-teal { border-left-color: var(--teal); }
+
+  .lead-p {
+    margin: 4px 0 10px 0;
+    color: var(--ink-sub);
+    font-size: 13.5px;
+  }
+
+  .intro-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: 6px;
+    padding: 9px 14px;
+    margin: 6px 0 12px 0;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* 训练日横幅 */
+  .day-bar {
+    padding: 7px 12px;
+    border-radius: 5px;
+    margin: 12px 0 6px 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .day-a { background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; border-left: 5px solid #1D4ED8; }
+  .day-b { background: #CCFBF1; color: #115E59; border: 1px solid #5EEAD4; border-left: 5px solid #0F766E; }
+  .day-c { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; border-left: 5px solid #D97706; }
+
+  /* 数据表格 */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 12px 0;
+    font-size: 13.2px;
+    border-top: 2px solid var(--navy);
+    border-bottom: 1.5px solid #94A3B8;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  table.data-table thead th {
+    background-color: #0F172A;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 6px 6px;
+    color: #F8FAFC;
+    font-family: var(--font-num);
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 2.5px solid #3B82F6;
+  }
+
+  table.data-table tbody td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+    color: var(--ink-sub);
+    vertical-align: middle;
+  }
+
+  table.data-table tbody tr:nth-child(odd) { background: #FFFFFF; }
+  table.data-table tbody tr:nth-child(even) { background: var(--zebra); }
+
+  .td-strong { font-weight: 700; color: var(--ink); }
+  .td-sets-a { font-family: var(--font-num); font-weight: 800; color: #1D4ED8; white-space: nowrap; }
+  .td-sets-b { font-family: var(--font-num); font-weight: 800; color: #0F766E; white-space: nowrap; }
+  .td-sets-c { font-family: var(--font-num); font-weight: 800; color: #B45309; white-space: nowrap; }
+
+  .rest-pill {
+    display: inline-block;
+    background: #EDF2F7;
+    color: #334155;
+    font-family: var(--font-num);
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .tag-a { font-family: var(--font-num); color: #1D4ED8; font-weight: 800; }
+  .tag-b { font-family: var(--font-num); color: #0F766E; font-weight: 800; }
+  .tag-c { font-family: var(--font-num); color: #D97706; font-weight: 800; }
+
+  /* 视频示范徽章 */
+  .demo-badge {
+    display: inline-block;
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .badge-nasm { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+  .badge-rp { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+  .badge-tan { background: #CCFBF1; color: #115E59; border: 1px solid #5EEAD4; }
+  .badge-vid { background: #E0F2FE; color: #0369A1; border: 1px solid #7DD3FC; }
+
+  .inline-link {
+    color: #1D4ED8;
+    font-weight: 700;
+    background: #EFF6FF;
+    padding: 0 3px;
+    border-radius: 3px;
+    text-decoration: underline;
+    text-decoration-color: #93C5FD;
+  }
+
+  /* 语义提示卡片 (带微纹理底纹) */
+  .callout-card {
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 10px 0 12px 0;
+    border: 1px solid var(--border);
+    border-left-width: 6px;
+  }
+  .card-slate {
+    background: repeating-linear-gradient(45deg, rgba(226, 232, 240, 0.25) 0 1px, transparent 1px 6px), #F1F5F9;
+    border-color: #CBD5E1; border-left-color: #475569;
+  }
+  .card-emerald {
+    background: repeating-linear-gradient(45deg, rgba(204, 251, 241, 0.35) 0 1px, transparent 1px 6px), #ECFDF5;
+    border-color: #6EE7B7; border-left-color: #059669;
+  }
+  .card-blue {
+    background: repeating-linear-gradient(45deg, rgba(219, 234, 254, 0.35) 0 1px, transparent 1px 6px), #EFF6FF;
+    border-color: #93C5FD; border-left-color: #1D4ED8;
+  }
+  .card-amber {
+    background: repeating-linear-gradient(45deg, rgba(254, 243, 199, 0.4) 0 1px, transparent 1px 6px), #FFFBEB;
+    border-color: #FCD34D; border-left-color: #D97706;
+  }
+
+  .card-head {
+    font-size: 14.5px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--navy);
+  }
+  .card-emerald .card-head { color: #065F46; }
+  .card-blue .card-head { color: #1E3A8A; }
+  .card-amber .card-head { color: #92400E; }
+
+  .card-body {
+    margin: 3px 0;
+    font-size: 13.2px;
+    color: #1E293B;
+  }
+
+  .note-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 5px solid #0D9488;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-sub);
+    line-height: 1.65;
+  }
+
+  /* 第05节周记录表斜纹留空底纹 */
+  .log-table td { height: 27px; padding: 4px 8px; }
+  .cell-skip {
+    background: repeating-linear-gradient(-45deg, #E2E8F0, #E2E8F0 4px, #CBD5E1 4px, #CBD5E1 6px) !important;
+    color: #64748B !important;
+    text-align: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .log-footer-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 6px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.85;
+  }
+
+  .review-table td { height: 34px; }
+
+  .page-footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    text-align: right;
+    font-family: var(--font-num);
+    font-size: 11.5px;
+    color: #475569;
+  }
+
+  @page { size: A4 portrait; margin: 12mm 13mm; }
+  @media print {
+    body { background: #FFFFFF !important; }
+    .doc-shell { max-width: 100%; margin: 0; padding: 0; }
+    .sheet {
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      page-break-after: always;
+      break-after: page;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+<section class="sheet cover-sheet" data-page="1">
+
+                    <div class="hero-banner">
+                      <div class="hero-grid-overlay"></div>
+                      <div class="hero-kicker">STRENGTH AND ATHLETIC PERFORMANCE</div>
+                      <h1 class="hero-title">体能与综合素质训练计划</h1>
+                      <div class="hero-sub">力量训练  ·  篮球安排  ·  饮食与训练记录</div>
+                    </div>
+
+</section><section class="sheet" data-page="2">
+<h2 id="PlanContents" class="toc-heading">目录</h2><div class="toc-list"><a class="toc-row" href="#_Toc246807547"><span class="toc-num">01 </span><span class="toc-title">每周排程和器械替换</span><span class="toc-dots"></span><span class="toc-page">3</span></a><a class="toc-row" href="#_Toc246807548"><span class="toc-num">02 </span><span class="toc-title">三分化动作清单</span><span class="toc-dots"></span><span class="toc-page">4</span></a><a class="toc-row" href="#_Toc246807549"><span class="toc-num">03 </span><span class="toc-title">热身和练后拉伸</span><span class="toc-dots"></span><span class="toc-page">5</span></a><a class="toc-row" href="#_Toc246807550"><span class="toc-num">04 </span><span class="toc-title">饮食和蛋白补充</span><span class="toc-dots"></span><span class="toc-page">6</span></a><a class="toc-row" href="#_Toc246807551"><span class="toc-num">05 </span><span class="toc-title">每周训练记录</span><span class="toc-dots"></span><span class="toc-page">7</span></a><a class="toc-row" href="#_Toc246807552"><span class="toc-num">06 </span><span class="toc-title">动作替换和阶段复盘</span><span class="toc-dots"></span><span class="toc-page">8</span></a></div><h3 class="sub-title sub-teal">训练日直达</h3><div class="quick-dock"><a class="quick-pill pill-a" href="#Day1">周二上午  腿和核心</a><span class="quick-sep">    ·    </span><a class="quick-pill pill-b" href="#Day2">周四上午  拉</a><span class="quick-sep">    ·    </span><a class="quick-pill pill-c" href="#Day3">周六  推</a></div>
+<div class="page-footer">体能与综合素质训练计划  ·  2</div>
+</section><section class="sheet" data-page="3">
+<div id="_Toc246807547" class="sec-header"><span class="sec-num">01 </span><h2 class="sec-title">每周排程和器械替换</h2></div><div class="back-row"><a class="back-toc" href="#PlanContents">返回目录</a></div><table class="data-table"><thead><tr><th style="width:17.78%"><strong>星期</strong></th><th style="width:24.44%"><strong>安排</strong></th><th style="width:57.78%"><strong>怎么调整</strong></th></tr></thead><tbody><tr><td class="td-strong"><strong>周二上午</strong></td><td><span class="tag-a">A</span> 腿和核心</td><td>上午安排腿和核心训练。</td></tr><tr><td class="td-strong"><strong>周四上午</strong></td><td><span class="tag-b">B</span> 拉  背部和肩后束</td><td>上午安排拉日；晚上可打篮球。</td></tr><tr><td class="td-strong"><strong>周六</strong></td><td><span class="tag-c">C</span> 推  肩和三头</td><td>周六安排推日；若同日打球，尽量与力量训练错开几小时。</td></tr><tr><td class="td-strong"><strong>周末其余时间</strong></td><td>篮球、轻松投篮或休息</td><td>结合周末球局安排。</td></tr><tr><td class="td-strong"><strong>周一／三／五</strong></td><td>不排力量训练</td><td>可散步、轻松投篮或轻松游泳。</td></tr></tbody></table><h3 class="sub-title">器械被占时怎么换</h3><table class="data-table"><thead><tr><th style="width:23.33%"><strong>被占的设备</strong></th><th style="width:65.56%"><strong>备选动作和做法</strong></th><th style="width:11.11%"><strong>视频</strong></th></tr></thead><tbody><tr><td class="td-strong"><strong>腿举机</strong></td><td>哑铃杯式深蹲 3×8–12，休 2 分钟。</td><td><a class="demo-badge badge-vid" href="https://www.youtube.com/watch?v=nfX7IFK9UNI" target="_blank" rel="noopener noreferrer">看示范</a></td></tr><tr><td class="td-strong"><strong>胸托划船器</strong></td><td>上斜凳胸托哑铃划船，沿用原组次和休息。</td><td><a class="demo-badge badge-vid" href="https://www.youtube.com/watch?v=0-DXJiceG-0" target="_blank" rel="noopener noreferrer">看示范</a></td></tr><tr><td class="td-strong"><strong>卧推台</strong></td><td>器械胸推，沿用原组次和休息，配重重选。</td><td><a class="demo-badge badge-vid" href="https://www.youtube.com/watch?v=lRo9zZ7EwpM" target="_blank" rel="noopener noreferrer">看示范</a></td></tr><tr><td class="td-strong"><strong>龙门架</strong><strong>  </strong><strong>核心</strong></td><td>侧桥 2×20–30 秒／侧，两侧后休 60 秒。</td><td><a class="demo-badge badge-vid" href="https://www.youtube.com/watch?v=ZpBJIRLGEgg" target="_blank" rel="noopener noreferrer">看示范</a></td></tr><tr><td class="td-strong"><strong>龙门架</strong><strong>  </strong><strong>三头</strong></td><td>两项绳索动作换成哑铃过头臂屈伸 3×10–15，休 60–90 秒。</td><td><a class="demo-badge badge-vid" href="https://www.youtube.com/watch?v=bcCpcDq5XUQ" target="_blank" rel="noopener noreferrer">看示范</a></td></tr></tbody></table>
+<div class="page-footer">体能与综合素质训练计划  ·  3</div>
+</section><section class="sheet" data-page="4">
+<div id="_Toc246807548" class="sec-header"><span class="sec-num">02 </span><h2 class="sec-title">三分化动作清单</h2></div><div class="back-row"><a class="back-toc" href="#PlanContents">返回目录</a></div><p class="lead-p">按表训练，工作组留约 2–3 次余力。腿／拉／推各 12／11／13 个工作组，不算热身。登阶和抗旋转推左右各做一次后再休息。</p><div id="Day1" class="day-bar day-a">A 周二上午 · 腿和核心（5 动作 · 12 工作组）</div><table class="data-table"><thead><tr><th style="width:20.0%"><strong>动作</strong></th><th style="width:17.78%"><strong>组</strong><strong> × </strong><strong>次</strong></th><th style="width:13.89%"><strong>组间休息</strong></th><th style="width:38.34%"><strong>备注</strong></th><th style="width:10.0%"><strong>示范</strong></th></tr></thead><tbody><tr><td class="td-strong"><strong>腿举</strong></td><td class="td-sets-a"><strong>3 × 8–12</strong></td><td class="td-rest"><span class="rest-pill">2–3 分钟</span></td><td>下放到骨盆仍贴垫、膝盖舒服的位置。</td><td><a class="demo-badge badge-nasm" href="https://www.youtube.com/watch?v=cDGOn-yfKJA" target="_blank" rel="noopener noreferrer">NASM</a></td></tr><tr><td class="td-strong"><strong>坐姿腿弯举</strong></td><td class="td-sets-a"><strong>3 × 10–15</strong></td><td class="td-rest"><span class="rest-pill">90–120 秒</span></td><td>回程有控制，不刻意拖慢。</td><td><a class="demo-badge badge-nasm" href="https://www.youtube.com/watch?v=G5iP_YcDQdE" target="_blank" rel="noopener noreferrer">NASM</a></td></tr><tr><td class="td-strong"><strong>低台阶登阶</strong></td><td class="td-sets-a"><strong>2 × 8–10 </strong><strong>每侧</strong></td><td class="td-rest"><span class="rest-pill">90–120 秒</span></td><td>用轻重量，前脚踩实。</td><td><a class="demo-badge badge-nasm" href="https://www.youtube.com/watch?v=URHdW9js6DM" target="_blank" rel="noopener noreferrer">NASM</a></td></tr><tr><td class="td-strong"><strong>站姿提踵</strong></td><td class="td-sets-a"><strong>2 × 12–15</strong></td><td class="td-rest"><span class="rest-pill">60–90 秒</span></td><td>升降平稳。</td><td><a class="demo-badge badge-vid" href="https://www.youtube.com/watch?v=tpOdOAj0OBk" target="_blank" rel="noopener noreferrer">看示范</a></td></tr><tr><td class="td-strong"><strong>绳索抗旋转推</strong></td><td class="td-sets-a"><strong>2 × 8–12 </strong><strong>每侧</strong></td><td class="td-rest"><span class="rest-pill">60–90 秒</span></td><td>双手前推时躯干不被绳索拉转。</td><td><a class="demo-badge badge-vid" href="https://www.youtube.com/watch?v=LA6Uc5yIV1c" target="_blank" rel="noopener noreferrer">看示范</a></td></tr></tbody></table><div id="Day2" class="day-bar day-b">B 周四上午 · 拉（4 动作 · 11 工作组）</div><table class="data-table"><thead><tr><th style="width:20.0%"><strong>动作</strong></th><th style="width:17.78%"><strong>组</strong><strong> × </strong><strong>次</strong></th><th style="width:13.89%"><strong>组间休息</strong></th><th style="width:38.34%"><strong>备注</strong></th><th style="width:10.0%"><strong>示范</strong></th></tr></thead><tbody><tr><td class="td-strong"><strong>胸托划船</strong></td><td class="td-sets-b"><strong>3 × 8–12</strong></td><td class="td-rest"><span class="rest-pill">2–3 分钟</span></td><td>胸贴垫，肘略向外，拉向下胸。</td><td><a class="demo-badge badge-rp" href="https://www.youtube.com/watch?v=0UBRfiO4zDs" target="_blank" rel="noopener noreferrer">RP</a></td></tr><tr><td class="td-strong"><strong>对握高位下拉</strong></td><td class="td-sets-b"><strong>3 × 8–12</strong></td><td class="td-rest"><span class="rest-pill">2 分钟</span></td><td>肘朝身侧下拉，不靠连续后仰借力。</td><td><a class="demo-badge badge-tan" href="https://www.douyin.com/video/7594285071629030769" target="_blank" rel="noopener noreferrer">谭成义</a></td></tr><tr><td class="td-strong"><strong>窄距对握坐姿划船</strong></td><td class="td-sets-b"><strong>2 × 10–15</strong></td><td class="td-rest"><span class="rest-pill">90–120 秒</span></td><td>肘靠近身体拉向腰侧，不甩躯干。</td><td><a class="demo-badge badge-tan" href="https://www.douyin.com/video/7594285071629030769" target="_blank" rel="noopener noreferrer">谭成义</a></td></tr><tr><td class="td-strong"><strong>反向飞鸟</strong></td><td class="td-sets-b"><strong>3 × 12–20</strong></td><td class="td-rest"><span class="rest-pill">60–90 秒</span></td><td>小重量做肩后束，别猛耸肩。</td><td><a class="demo-badge badge-tan" href="https://www.douyin.com/video/7594285071629030769" target="_blank" rel="noopener noreferrer">谭成义</a></td></tr></tbody></table><div id="Day3" class="day-bar day-c">C 周六 · 推（5 动作 · 13 工作组）</div><table class="data-table"><thead><tr><th style="width:20.0%"><strong>动作</strong></th><th style="width:17.78%"><strong>组</strong><strong> × </strong><strong>次</strong></th><th style="width:13.89%"><strong>组间休息</strong></th><th style="width:38.34%"><strong>备注</strong></th><th style="width:10.0%"><strong>示范</strong></th></tr></thead><tbody><tr><td class="td-strong"><strong>杠铃平板卧推</strong></td><td class="td-sets-c"><strong>3 × 8–12</strong></td><td class="td-rest"><span class="rest-pill">2–3 分钟</span></td><td>先试 30 kg × 8，留 2–3 次；无保护架且无人保护就用胸推机。</td><td><a class="demo-badge badge-nasm" href="https://www.youtube.com/watch?v=CayG6UYqL8g" target="_blank" rel="noopener noreferrer">NASM</a></td></tr><tr><td class="td-strong"><strong>器械肩推</strong></td><td class="td-sets-c"><strong>2 × 8–12</strong></td><td class="td-rest"><span class="rest-pill">2 分钟</span></td><td>不靠腰后仰借力。</td><td><a class="demo-badge badge-rp" href="https://www.youtube.com/watch?v=WvLMauqrnK8" target="_blank" rel="noopener noreferrer">RP</a></td></tr><tr><td class="td-strong"><strong>侧平举</strong></td><td class="td-sets-c"><strong>3 × 12–20</strong></td><td class="td-rest"><span class="rest-pill">60–90 秒</span></td><td>5 kg／手若不借力且留 2–3 次就保留。</td><td><a class="demo-badge badge-rp" href="https://www.youtube.com/watch?v=4hTUCDUQaNA" target="_blank" rel="noopener noreferrer">RP</a></td></tr><tr><td class="td-strong"><strong>绳索下压</strong></td><td class="td-sets-c"><strong>3 × 10–15</strong></td><td class="td-rest"><span class="rest-pill">60–90 秒</span></td><td>上臂尽量固定；完整、平稳伸肘。</td><td><a class="demo-badge badge-vid" href="https://www.youtube.com/watch?v=no691xJnIqA" target="_blank" rel="noopener noreferrer">看示范</a></td></tr><tr><td class="td-strong"><strong>绳索过头臂屈伸</strong></td><td class="td-sets-c"><strong>2 × 10–15</strong></td><td class="td-rest"><span class="rest-pill">60–90 秒</span></td><td>肩肘不舒服就省略，不硬顶。</td><td><a class="demo-badge badge-rp" href="https://www.youtube.com/watch?v=kqidUIf1eJE" target="_blank" rel="noopener noreferrer">RP</a></td></tr></tbody></table>
+<div class="page-footer">体能与综合素质训练计划  ·  4</div>
+</section><section class="sheet" data-page="5">
+<div id="_Toc246807549" class="sec-header"><span class="sec-num">03 </span><h2 class="sec-title">热身和练后拉伸</h2></div><div class="back-row"><a class="back-toc" href="#PlanContents">返回目录</a></div><div class="intro-box"><strong>每次先快走或轻踩车约</strong><strong> 5 </strong><strong>分钟，再做当天热身。热身组很轻，不做到累，也不算工作组。</strong></div><table class="data-table"><thead><tr><th style="width:16.67%"><strong>训练日</strong></th><th style="width:51.11%"><strong>训练前</strong><strong>  </strong><strong>轻量做</strong></th><th style="width:32.22%"><strong>训练后</strong><strong>  </strong><strong>可选</strong></th></tr></thead><tbody><tr><td class="td-strong"><span class="tag-a">A</span> <strong>周二</strong><strong> </strong><strong>腿</strong></td><td>徒手低台阶登阶 5 次／侧；腿举用轻重量做 8–10 次，再略加重量做 4–6 次。</td><td>扶墙拉小腿、扶稳拉大腿前侧。</td></tr><tr><td class="td-strong"><span class="tag-b">B</span> <strong>周四</strong><strong> </strong><strong>拉</strong></td><td>轻胸托划船 8–10 次，再略加重量做 4–6 次；高位下拉有需要就加 1 个轻热身组。</td><td>手臂横过胸前，轻拉肩后侧。</td></tr><tr><td class="td-strong"><span class="tag-c">C</span> <strong>周六</strong><strong> </strong><strong>推</strong></td><td>卧推可用 20 kg 空杆 × 8–10、25 kg × 4–6 热身；换胸推机就用轻重量做两组。</td><td>轻拉胸部，或做过头三头拉伸。</td></tr></tbody></table><div class="callout-card card-slate"><div class="card-head">动作示范与练后拉伸说明（<a class="inline-link" href="https://www.cochrane.org/evidence/CD004577_stretching-prevent-or-reduce-muscle-soreness-after-exercise" target="_blank" rel="noopener noreferrer">Cochrane 拉伸与运动后酸痛综述</a>）</div><p class="card-body">• 热身：轻量动作沿用第 02 节的视频（<a class="inline-link" href="https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/warm-up-cool-down" target="_blank" rel="noopener noreferrer">美国心脏协会热身与放松指南</a>）。<br/>腿日拉伸：<a class="inline-link" href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848" target="_blank" rel="noopener noreferrer">Mayo Clinic 小腿与大腿前侧图解</a>｜拉日和推日拉伸：<a class="inline-link" href="https://www.mayoclinic.org/healthy-lifestyle/adult-health/multimedia/shoulder-stretches/vid-20084699" target="_blank" rel="noopener noreferrer">Mayo Clinic 肩后侧、三头和胸部视频</a>。<br/>练后拉伸有舒服的牵拉感即可，每个动作约 20–30 秒／侧，1 轮，不弹震、不拉到痛。时间紧可以跳过；拉伸没有可靠证据能明显减少练后酸痛。</p></div>
+<div class="page-footer">体能与综合素质训练计划  ·  5</div>
+</section><section class="sheet" data-page="6">
+<div id="_Toc246807550" class="sec-header"><span class="sec-num">04 </span><h2 class="sec-title">饮食和蛋白补充</h2></div><div class="back-row"><a class="back-toc" href="#PlanContents">返回目录</a></div><div class="callout-card card-emerald"><div class="card-head">每日蛋白质目标：110–125 g / 天（参考分配 ≈ 早餐 20g + 午饭 35g + 加餐 20g + 晚饭 35g）</div><p class="card-body">可以固定时间，但用时间来防忘，不用卡训练后的分钟数。先把每天约 110 g 当作常用目标；做到 110–125 g 就很好，不必为了凑到 140 g 硬灌。把蛋白粉放到平时最想吃零食的时候。</p></div><table class="data-table"><thead><tr><th style="width:17.78%"><strong>时段</strong></th><th style="width:42.22%"><strong>怎么吃</strong></th><th style="width:40.0%"><strong>蛋白质目标或示例</strong></th></tr></thead><tbody><tr><td class="td-strong"><strong>早餐</strong></td><td>两颗蛋＋一杯奶，搭配正常主食。</td><td><strong>约</strong><strong> 20 g</strong><strong>；也可用豆浆加蛋。</strong></td></tr><tr><td class="td-strong"><strong>午饭</strong></td><td>优先选有肉、鱼或豆制品的套餐；菜里肉少就加一份。</td><td><strong>约</strong><strong> 35 g</strong><strong>；熟鸡胸</strong><strong> 110–120 g </strong><strong>约</strong><strong> 34–37 g</strong><strong>。</strong></td></tr><tr><td class="td-strong"><strong>15:30–17:00</strong></td><td>把半份粉做成默认加餐。可加冷水稀释，或拌酸奶。也可移到晚饭后。</td><td><strong>按标签算：每份</strong><strong> 24 g </strong><strong>蛋白，半份就是</strong><strong> 12 g</strong><strong>。再配一杯约</strong><strong> 8 g </strong><strong>蛋白的奶或豆浆，合计约</strong><strong> 20 g</strong><strong>。</strong></td></tr><tr><td class="td-strong"><strong>晚饭</strong></td><td>米饭或面照常，搭配一份充足的鱼、肉、蛋或豆腐；份量不足再补个蛋或酸奶。</td><td><strong>约</strong><strong> 35 g</strong><strong>；按食材与标签调。</strong></td></tr></tbody></table><div class="note-card">上面的分配约 110 g，供搭餐参考。先看罐上保质期和储存说明，按“每份蛋白质”算，不按粉末重量算。实在喝不下时，同一时段换高蛋白酸奶或茶叶蛋＋豆浆，不用第二天补喝，也不用为了消耗剩下的粉增加剂量。想吃零食，可以先吃准备好的加餐，再决定要不要吃。<br/>周四或周末若晚饭推迟，可在球前吃自己消化得了的主食或水果；打完正常吃饭、补水。当天蛋白已够，不必再补一份粉。<br/>依据：<a class="inline-link" href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener noreferrer">蛋白质摄入研究</a> · <a class="inline-link" href="https://link.springer.com/article/10.1186/s12970-017-0189-4" target="_blank" rel="noopener noreferrer">ISSN 营养时机立场文件</a></div>
+<div class="page-footer">体能与综合素质训练计划  ·  6</div>
+</section><section class="sheet log-sheet" data-page="7">
+<div id="_Toc246807551" class="sec-header"><span class="sec-num">05 </span><h2 class="sec-title">每周训练记录</h2></div><div class="back-row"><a class="back-toc" href="#PlanContents">返回目录</a></div><p class="lead-p">复制本页作为下一周记录。记录实际完成的工作组，两组动作的第 3 组留空（浅灰格）。</p><table class="data-table meta-table"><thead><tr><th style="width:25.0%"><strong>本周日期</strong></th><th style="width:25.0%"><strong>周平均晨重</strong></th><th style="width:25.0%"><strong>腰围</strong></th><th style="width:25.0%"><strong>高强度球局</strong></th></tr></thead><tbody><tr><td class="td-strong">________________</td><td>________ kg</td><td>________ cm</td><td>________ 次</td></tr></tbody></table><table class="data-table log-table"><thead><tr><th style="width:23.33%"><strong>本周动作</strong></th><th style="width:12.78%"><strong>重量</strong></th><th style="width:12.22%"><strong>组</strong><strong> 1 </strong><strong>次数</strong></th><th style="width:12.22%"><strong>组</strong><strong> 2 </strong><strong>次数</strong></th><th style="width:12.78%"><strong>组</strong><strong> 3 </strong><strong>次数</strong></th><th style="width:26.67%"><strong>余力或酸痛备注</strong></th></tr></thead><tbody><tr><td class="td-strong"><strong>A</strong><strong> </strong><strong>腿举</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>A</strong><strong> </strong><strong>腿弯举</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>A</strong><strong> </strong><strong>登阶</strong></td><td></td><td></td><td></td><td class="cell-skip">— 留空</td><td></td></tr><tr><td class="td-strong"><strong>A</strong><strong> </strong><strong>提踵</strong></td><td></td><td></td><td></td><td class="cell-skip">— 留空</td><td></td></tr><tr><td class="td-strong"><strong>A</strong><strong> </strong><strong>抗旋转推</strong></td><td></td><td></td><td></td><td class="cell-skip">— 留空</td><td></td></tr><tr><td class="td-strong"><strong>B</strong><strong> </strong><strong>胸托划船</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>B</strong><strong> </strong><strong>高位下拉</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>B</strong><strong> </strong><strong>窄距坐姿划船</strong></td><td></td><td></td><td></td><td class="cell-skip">— 留空</td><td></td></tr><tr><td class="td-strong"><strong>B</strong><strong> </strong><strong>反向飞鸟</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>C</strong><strong> </strong><strong>平板卧推</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>C</strong><strong> </strong><strong>器械肩推</strong></td><td></td><td></td><td></td><td class="cell-skip">— 留空</td><td></td></tr><tr><td class="td-strong"><strong>C</strong><strong> </strong><strong>侧平举</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>C</strong><strong> </strong><strong>绳索下压</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>C</strong><strong> </strong><strong>过头臂屈伸</strong></td><td></td><td></td><td></td><td class="cell-skip">— 留空</td><td></td></tr></tbody></table><div class="log-footer-card"><strong>下周只改一件事：</strong><strong>________________________________________________________</strong><br/><strong>加餐吃得比较顺的时间：</strong><strong>____________________    </strong><strong>最容易忘记的那天：</strong><strong>____________________</strong></div>
+<div class="page-footer">体能与综合素质训练计划  ·  7</div>
+</section><section class="sheet" data-page="8">
+<div id="_Toc246807552" class="sec-header"><span class="sec-num">06 </span><h2 class="sec-title">动作替换和阶段复盘</h2></div><div class="back-row"><a class="back-toc" href="#PlanContents">返回目录</a></div><h3 class="sub-title">哪些动作更适合你</h3><div class="callout-card card-blue"><div class="card-head">🦵 腿日与推日动作选择策略</div><p class="card-body">• 腿日以腿举为主。你能做深蹲，但担心失手；腿举有靠背，也更容易和腿弯举、单腿登阶搭配。想保留深蹲时，在安全杠调好后，用 50 kg 试 3×6–8，留 2–3 次余力。深蹲替换腿举，不叠加。<br/>推日保留熟悉的平板卧推。30 kg × 10 接近极限，先从每组 8 次试，余力不足就降重量。无保护架且无人保护时，用<a class="inline-link" href="https://www.youtube.com/watch?v=lRo9zZ7EwpM" target="_blank" rel="noopener noreferrer">器械胸推示范</a>替换。器械肩推保留 2 组，配重单独试，不用 20 kg 赛杆换算。弯举 10 kg 只作既往记录，暂不加到拉日。<br/>选择依据：<a class="inline-link" href="https://pubmed.ncbi.nlm.nih.gov/37535335/" target="_blank" rel="noopener noreferrer">器械与自由重量对照试验</a> · <a class="inline-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/" target="_blank" rel="noopener noreferrer">坐姿腿弯举试验</a> · <a class="inline-link" href="https://pubmed.ncbi.nlm.nih.gov/35819335/" target="_blank" rel="noopener noreferrer">过头三头伸展试验</a></p></div><h3 class="sub-title">每月复盘</h3><p class="lead-p">建议每月底记一次。晨重看周平均值，腰围量同一位置，划船用同一台器械。同样重量能稳多做几次，也是进步。</p><table class="data-table review-table"><thead><tr><th style="width:13.34%"><strong>阶段</strong></th><th style="width:16.67%"><strong>晨重均值</strong></th><th style="width:15.55%"><strong>腰围</strong></th><th style="width:24.44%"><strong>胸托划船</strong><strong> </strong><strong>重量</strong><strong>×</strong><strong>次数</strong></th><th style="width:30.0%"><strong>篮球状态或下月调整</strong></th></tr></thead><tbody><tr><td class="td-strong"><strong>起始</strong></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>第</strong><strong> 1 </strong><strong>月</strong></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>第</strong><strong> 2 </strong><strong>月</strong></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>后续</strong></td><td></td><td></td><td></td><td></td></tr><tr><td class="td-strong"><strong>后续</strong></td><td></td><td></td><td></td><td></td></tr></tbody></table><h3 class="sub-title">什么时候可以加训练量</h3><div class="callout-card card-amber"><div class="card-head">先按正式量训练，只加次数或重量（不盲目加组数）</div><p class="card-body">连续两周恢复顺利、打球不受影响，而重点动作仍连续几次停滞，再单独给胸托划船或侧平举加 1 组；如果拖累下次训练或打球，就撤回。<br/>依据：<a class="inline-link" href="https://pubmed.ncbi.nlm.nih.gov/41843416/" target="_blank" rel="noopener noreferrer">ACSM 抗阻训练立场文件</a> · <a class="inline-link" href="https://pubmed.ncbi.nlm.nih.gov/26605807/" target="_blank" rel="noopener noreferrer">组间休息试验</a> · <a class="inline-link" href="https://my.clevelandclinic.org/health/symptoms/delayed-onset-muscle-soreness" target="_blank" rel="noopener noreferrer">运动后酸痛</a> · <a class="inline-link" href="https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html" target="_blank" rel="noopener noreferrer">CDC 异常症状</a></p></div>
+<div class="page-footer">体能与综合素质训练计划  ·  8</div>
+</section>
+</div>
+</body>
+</html>
