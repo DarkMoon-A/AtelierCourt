@@ -1,4 +1,8 @@
+@file:kotlinx.serialization.UseSerializers(BackupDateSerializer::class)
+
 package com.atelier.court.data.local
+
+import kotlinx.serialization.Serializable
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
@@ -15,6 +19,7 @@ import java.time.LocalDate
     ],
     indices = [Index("planId"), Index("planDayId"), Index("localDate")],
 )
+@Serializable
 data class WorkoutSessionEntity(
     @PrimaryKey val id: String,
     val planId: String?,
@@ -26,6 +31,7 @@ data class WorkoutSessionEntity(
     val finishedAtEpochMs: Long? = null,
     val status: WorkoutStatus = WorkoutStatus.IN_PROGRESS,
     val note: String = "",
+    @ColumnInfo(defaultValue = "0") val lastUpdatedAt: Long = finishedAtEpochMs ?: startedAtEpochMs,
 )
 
 @Entity(
@@ -41,6 +47,7 @@ data class WorkoutSessionEntity(
         Index("exerciseId"), Index("originalExerciseId"), Index("swapRuleId"),
     ],
 )
+@Serializable
 data class SetLogEntity(
     @PrimaryKey val id: String,
     val sessionId: String,
@@ -55,13 +62,19 @@ data class SetLogEntity(
     val weightKg: Double? = null,
     val reps: Int? = null,
     val holdSeconds: Int? = null,
-    val rir: Int? = null,
+    @ColumnInfo(name = "rir") val rirValue: Int? = null,
     val completedAtEpochMs: Long? = null,
-    val isWarmup: Boolean = false,
+    @ColumnInfo(name = "isWarmup", typeAffinity = ColumnInfo.INTEGER) val setType: SetType = SetType.WORKING,
     val note: String = "",
+    @ColumnInfo(defaultValue = "''") val instructionSnapshot: String = "",
+    @ColumnInfo(defaultValue = "0") val allowDiscomfortSkip: Boolean = false,
+    @ColumnInfo(defaultValue = "0") val isSkipped: Boolean = false,
+    val planDayExerciseIdSnapshot: String? = null,
+    @ColumnInfo(defaultValue = "0") val lastEditedAt: Long = 0,
 )
 
 @Entity(tableName = "protein_config")
+@Serializable
 data class ProteinConfigEntity(
     @PrimaryKey val id: Int = 1,
     val targetMinGrams: Int,
@@ -73,6 +86,7 @@ data class ProteinConfigEntity(
 )
 
 @Entity(tableName = "protein_daily_logs")
+@Serializable
 data class ProteinDailyLogEntity(
     @PrimaryKey val localDate: LocalDate,
     val meals: List<LoggedProteinMeal>,
@@ -82,6 +96,7 @@ data class ProteinDailyLogEntity(
 )
 
 @Entity(tableName = "basketball_warmup_logs", indices = [Index("localDate")])
+@Serializable
 data class BasketballWarmupLogEntity(
     @PrimaryKey val id: String,
     val localDate: LocalDate,

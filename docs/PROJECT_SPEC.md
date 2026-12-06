@@ -151,3 +151,38 @@
 - **Phase 3（画廊极简白设计系统与艺术组件）**：完整落地第 2 节 `Theme.kt`、零阴影细线卡片、浮动倒计时胶囊、4 段细线蛋白条、右滑核销条、`ArtisticMedalEmblem`（Canvas 参数化几何印章与微光动效）与 `ExerciseDemoViewer`（YouTube 分段跳转 + Media3 本地循环 + 极简线性节奏画布）。
 - **Phase 4（计划编排、动作库与双模学习页）**：实现 `PlanListScreen`、`PlanEditorScreen`、`ExerciseLibraryScreen`、`ExerciseEditorSheet`（自定义动作与媒体打点）及 `ExerciseDetailScreen`。
 - **Phase 5（今日画布、沉浸执行、补给、复盘与荣誉闭环）**：实现 `TodayScreen`、`ActiveWorkoutScreen`（含快捷动作演示抽屉与完赛授勋展签）、`NutritionScreen`、`ReviewAndHonorsScreen`（周期复盘/勋章展馆/自我犒赏）、极简 5 Tab 底部导航与 WorkManager 防忘提醒。
+---
+
+## 8. 开源标杆精华融合补丁（v0.6 增量规范 — 适用于 Phase 2–5）
+
+在严格遵守第 2 节「画廊极简白 × 竞技朱橙」与零嘈杂铁律的前提下，融合 KUAN 館、LibreFit、openGym、Forge-Fitness 与 wger 的最佳实践：
+
+### 8.1 后端与领域引擎增强（Phase 2 落地）
+1. **实时自动存盘与断点续练（源自 Forge-Fitness）**：
+   - 为 `WorkoutSessionEntity` 增量扩展状态字段（`status`: `IN_PROGRESS` / `COMPLETED`、`lastUpdatedAt`），或通过安全 Schema 升级（升级 Room version 并配置 `fallbackToDestructiveMigration()` 兼容开发阶段）实现每次勾选/输入组数据实时落库。
+   - 新增 `ResumeActiveSessionUseCase`：启动应用时自动检测是否存在 `IN_PROGRESS` 会话，确保健身房切后台、接电话或进程被杀后零数据丢失。
+   - 所有种子数据初始化与动作 JSON 解析严格在 `Dispatchers.IO` 后台执行，防止主线程卡顿。
+2. **可解释的渐进超负荷与双渐进引擎（源自 KUAN 館）**：
+   - 在渐进超负荷与加量护栏评估器中集成 **Epley 1RM 估算**（$1RM = w \times (1 + r / 30)$）与 **双渐进（Double Progression）规则**。
+   - 输出结构化 `ProgressionAdvice(actionType, suggestedWeightKg, suggestedReps, reasonText)`：每条处方必须附带一句克制清晰的中文原因说明（如“最近 2 次均完成目标上限次数且 RIR ≥ 2，下次可尝试小幅加量”或“连续 2 周恢复良好但重量停滞，可考虑为胸托划船 +1 组”）。
+3. **精细组记录属性（源自 openGym）**：
+   - `SetLogEntity` 支持区分组类型（`WARMUP` / `WORKING`）与结构化 `rirValue: Int?`（用于 RIR 2–3 松青达标色标与过劳预警）。
+
+### 8.2 画廊视觉与核心组件增强（Phase 3 落地）
+1. **极微宣纸肌理（源自 KUAN 館）**：
+   - 在 `CanvasGallery (#F7F6F2)` 上提供可选的超轻微纸纹叠加层（透明度 ≤ 2.5%，不降低文字对比度，不引入高耗电动画），强化艺术版画与画廊质感。
+2. **正背面分层肌群矢量图 `AnatomicalMuscleMap`（源自 wger + openGym）**：
+   - 使用 Compose `Canvas` / 分层 `ImageVector` 绘制极简建筑线条风格的人体正背面轮廓。
+   - 配色严格锁定设计系统：基础剪影 `SurfaceStone (#EFECE6)` + 极细描边 `BorderHairline (#E4E1DA)`，主目标肌群高亮 `AccentCourtOrange (#E84E1B)`，次级协同肌群浅染 `AccentOrangeTint (#FCECE6)`。
+   - 提供两种尺寸变体：`Compact`（用于今日 Hero Card 与计划日卡片预览）和 `Full`（用于动作详情页正背面双视图展示）。
+3. **单侧换边计时与静音微闪提醒（源自 KUAN 館 + openGym）**：
+   - 底部浮动计时胶囊新增「单侧模式（左 → 换边轻震 → 右 → 自动开启组间休息）」，精准服务于低台阶登阶、绳索抗旋转推与侧桥。
+   - 倒计时归零时，除双段轻震动与可开关提示音外，增加持续 600ms 的**屏幕极细朱橙边缘微闪提示**，适应健身房戴耳机或嘈杂环境。
+
+### 8.3 交互细节升级（Phase 4 & 5 落地）
+1. **极速组合筛选与零弹窗记录（源自 LibreFit）**：动作库支持肌群 × 器械 × 科学梯队组合一键过滤并实时显示匹配计数；训练执行页保持全部行内直接输入。
+2. **健身房单手防坑交互（源自 openGym + Forge-Fitness）**：
+   - `ActiveWorkoutScreen` 进入训练后默认保持屏幕常亮（`KeepScreenOn`，顶部菜单可一键关闭）。
+   - 组输入行支持**一键复制上一组数据**与左滑删除；RIR 标签按区间着色（RIR 2–3 呈现 `SemanticSage` 松青绿，RIR 0–1 呈现 `SemanticOchre` 赭金温和提示）。
+   - `TodayScreen` 检测到未完成草稿会话时，在顶部浮现极简细线恢复条「继续上次未完成的训练」。
+   - 周历与连胜节拍采用**宽容恢复日设计**（周一/三/五主动恢复日与篮球日不标红、不断签、不扣分）。

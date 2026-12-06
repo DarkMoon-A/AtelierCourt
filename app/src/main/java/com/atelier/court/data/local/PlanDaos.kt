@@ -7,6 +7,9 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TrainingPlanDao {
+    @Query("UPDATE training_plans SET isActive = 0 WHERE isActive = 1")
+    suspend fun deactivateAll()
+
     @Query("SELECT * FROM training_plans WHERE isArchived = 0 ORDER BY isActive DESC, name, id")
     fun observeActiveCatalog(): Flow<List<TrainingPlanEntity>>
 
@@ -21,6 +24,12 @@ interface TrainingPlanDao {
 
 @Dao
 interface PlanDayDao {
+    @Query("SELECT * FROM plan_days WHERE id = :id")
+    suspend fun findById(id: String): PlanDayEntity?
+
+    @Query("SELECT * FROM plan_days WHERE planId = :planId AND isArchived = 0 ORDER BY position, id")
+    suspend fun listForPlan(planId: String): List<PlanDayEntity>
+
     @Query("SELECT * FROM plan_days WHERE planId = :planId AND isArchived = 0 ORDER BY position, id")
     fun observeForPlan(planId: String): Flow<List<PlanDayEntity>>
 
@@ -33,6 +42,28 @@ interface PlanDayDao {
 
 @Dao
 interface PlanDayExerciseDao {
+    @Query("SELECT * FROM plan_day_exercises WHERE id = :id")
+    suspend fun findById(id: String): PlanDayExerciseEntity?
+
+    @Query("""
+        SELECT entry.* FROM plan_day_exercises AS entry
+        INNER JOIN exercises ON exercises.id = entry.exerciseId
+        WHERE entry.planDayId = :planDayId AND entry.isArchived = 0 AND exercises.isArchived = 0
+        ORDER BY entry.position, entry.id
+    """)
+    suspend fun listForDay(planDayId: String): List<PlanDayExerciseEntity>
+
+    @Query("""
+        SELECT EXISTS(
+            SELECT 1 FROM plan_day_exercises AS entry
+            JOIN plan_days AS day ON day.id = entry.planDayId
+            JOIN exercises ON exercises.id = entry.exerciseId
+            WHERE day.planId = :planId AND day.isArchived = 0 AND entry.isArchived = 0
+              AND exercises.isArchived = 0 AND entry.volumeBaselineSets IS NOT NULL
+        )
+    """)
+    suspend fun hasVolumeIncrease(planId: String): Boolean
+
     @Query(
         """
         SELECT entry.* FROM plan_day_exercises AS entry
@@ -52,6 +83,9 @@ interface PlanDayExerciseDao {
 
 @Dao
 interface EquipmentSwapRuleDao {
+    @Query("SELECT * FROM equipment_swap_rules WHERE id = :id")
+    suspend fun findById(id: String): EquipmentSwapRuleEntity?
+
     @Query(
         """
         SELECT rule.* FROM equipment_swap_rules AS rule

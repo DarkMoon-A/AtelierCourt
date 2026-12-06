@@ -3,7 +3,8 @@ package com.atelier.court.ui.launch
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.atelier.court.domain.TrainingCatalog
+import com.atelier.court.domain.ActiveWorkout
+import com.atelier.court.domain.ResumeActiveSessionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -15,9 +16,13 @@ import kotlinx.coroutines.launch
 enum class LaunchState { PREPARING, READY, ERROR }
 
 @HiltViewModel
-class LaunchViewModel @Inject constructor(private val catalog: TrainingCatalog) : ViewModel() {
+class LaunchViewModel @Inject constructor(
+    private val resumeActiveSession: ResumeActiveSessionUseCase,
+) : ViewModel() {
     private val launchState = MutableStateFlow(LaunchState.PREPARING)
     val state = launchState.asStateFlow()
+    private val recoveredWorkout = MutableStateFlow<ActiveWorkout?>(null)
+    val activeWorkout = recoveredWorkout.asStateFlow()
     private var prepareJob: Job? = null
 
     init {
@@ -29,7 +34,7 @@ class LaunchViewModel @Inject constructor(private val catalog: TrainingCatalog) 
         prepareJob = viewModelScope.launch {
             launchState.value = LaunchState.PREPARING
             try {
-                catalog.prepare()
+                recoveredWorkout.value = resumeActiveSession()
                 launchState.value = LaunchState.READY
             } catch (cancelled: CancellationException) {
                 throw cancelled

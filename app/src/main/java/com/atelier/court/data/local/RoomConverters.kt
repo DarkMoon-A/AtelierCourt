@@ -6,6 +6,10 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 class RoomConverters {
+    // Keep the v3 INTEGER column and its unique index compatible with existing logs.
+    @TypeConverter fun setTypeToFlag(value: SetType): Int = if (value == SetType.WARMUP) 1 else 0
+    @TypeConverter fun flagToSetType(value: Int): SetType = if (value == 1) SetType.WARMUP else SetType.WORKING
+
     @TypeConverter fun dateToEpochDay(value: LocalDate?): Long? = value?.toEpochDay()
     @TypeConverter fun epochDayToDate(value: Long?): LocalDate? = value?.let(LocalDate::ofEpochDay)
 

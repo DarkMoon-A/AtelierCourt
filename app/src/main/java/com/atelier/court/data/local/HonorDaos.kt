@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MedalDao {
+    @Query("SELECT * FROM medals WHERE id = :id")
+    suspend fun findById(id: String): MedalEntity?
+
     @Query("SELECT * FROM medals WHERE isArchived = 0 ORDER BY archiveNumber")
     fun observeCatalog(): Flow<List<MedalEntity>>
 
@@ -30,6 +33,9 @@ interface MedalUnlockDao {
 
 @Dao
 interface SparkLedgerDao {
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM spark_ledger")
+    suspend fun totalEarned(): Long
+
     @Query("SELECT * FROM spark_ledger ORDER BY earnedAtEpochMs DESC, id")
     fun observeAll(): Flow<List<SparkLedgerEntity>>
 
@@ -42,6 +48,9 @@ interface SparkLedgerDao {
 
 @Dao
 interface RewardItemDao {
+    @Query("SELECT * FROM reward_items WHERE id = :id")
+    suspend fun findById(id: String): RewardItemEntity?
+
     @Query("SELECT * FROM reward_items WHERE isArchived = 0 ORDER BY cost, id")
     fun observeCatalog(): Flow<List<RewardItemEntity>>
 
@@ -54,6 +63,12 @@ interface RewardItemDao {
 
 @Dao
 interface RewardRedemptionDao {
+    @Query("SELECT * FROM reward_redemptions WHERE requestId = :requestId")
+    suspend fun findByRequestId(requestId: String): RewardRedemptionEntity?
+
+    @Query("SELECT COALESCE(SUM(costSnapshot), 0) FROM reward_redemptions")
+    suspend fun totalRedeemed(): Long
+
     @Query("SELECT * FROM reward_redemptions ORDER BY receiptNumber DESC")
     fun observeAll(): Flow<List<RewardRedemptionEntity>>
 

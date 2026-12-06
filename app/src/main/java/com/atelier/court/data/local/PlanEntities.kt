@@ -1,5 +1,7 @@
 package com.atelier.court.data.local
 
+import kotlinx.serialization.Serializable
+
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -7,6 +9,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "training_plans", indices = [Index(value = ["isActive", "isArchived"])])
+@Serializable
 data class TrainingPlanEntity(
     @PrimaryKey val id: String,
     val name: String,
@@ -24,6 +27,7 @@ data class TrainingPlanEntity(
     ],
     indices = [Index(value = ["planId", "position"]), Index(value = ["planId", "isoWeekday"])],
 )
+@Serializable
 data class PlanDayEntity(
     @PrimaryKey val id: String,
     val planId: String,
@@ -50,6 +54,7 @@ data class PlanDayEntity(
     ],
     indices = [Index(value = ["planDayId", "position"]), Index("exerciseId"), Index("alternativeExerciseId")],
 )
+@Serializable
 data class PlanDayExerciseEntity(
     @PrimaryKey val id: String,
     val planDayId: String,
@@ -63,6 +68,7 @@ data class PlanDayExerciseEntity(
     @ColumnInfo(defaultValue = "0") val isMonthlyBenchmark: Boolean = false,
     @ColumnInfo(defaultValue = "0") val skipIfShoulderOrElbowDiscomfort: Boolean = false,
     @ColumnInfo(defaultValue = "0") val isArchived: Boolean = false,
+    val volumeBaselineSets: Int? = null,
 )
 
 @Entity(
@@ -74,6 +80,7 @@ data class PlanDayExerciseEntity(
     ],
     indices = [Index("sourceExerciseId"), Index("mergedSourceExerciseId"), Index("replacementExerciseId")],
 )
+@Serializable
 data class EquipmentSwapRuleEntity(
     @PrimaryKey val id: String,
     val sourceExerciseId: String,

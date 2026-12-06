@@ -1,5 +1,7 @@
 package com.atelier.court.data.local
 
+import kotlinx.serialization.Serializable
+
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -10,6 +12,7 @@ import androidx.room.PrimaryKey
     tableName = "exercises",
     indices = [Index(value = ["kind", "isArchived"]), Index("name")],
 )
+@Serializable
 data class ExerciseEntity(
     @PrimaryKey val id: String,
     val name: String,
@@ -35,6 +38,7 @@ data class ExerciseEntity(
     ],
     indices = [Index("exerciseId"), Index("topic"), Index("videoId")],
 )
+@Serializable
 data class ExerciseMediaEntity(
     @PrimaryKey val id: String,
     val exerciseId: String? = null,

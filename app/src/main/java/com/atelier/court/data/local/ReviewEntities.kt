@@ -1,4 +1,8 @@
+@file:kotlinx.serialization.UseSerializers(BackupDateSerializer::class)
+
 package com.atelier.court.data.local
+
+import kotlinx.serialization.Serializable
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -7,6 +11,7 @@ import androidx.room.PrimaryKey
 import java.time.LocalDate
 
 @Entity(tableName = "weekly_reviews")
+@Serializable
 data class WeeklyReviewEntity(
     @PrimaryKey val weekStart: LocalDate,
     val averageMorningWeightKg: Double? = null,
@@ -27,6 +32,7 @@ data class WeeklyReviewEntity(
     ],
     indices = [Index("benchmarkExerciseId")],
 )
+@Serializable
 data class MonthlyReviewEntity(
     @PrimaryKey val monthStart: LocalDate,
     val averageMorningWeightKg: Double? = null,

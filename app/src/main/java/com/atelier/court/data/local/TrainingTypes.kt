@@ -29,6 +29,7 @@ enum class PlanDayKind { STRENGTH, ACTIVE_RECOVERY, FLEXIBLE }
 enum class WorkoutStatus { IN_PROGRESS, COMPLETED, ABANDONED }
 
 enum class SetSide { BOTH, LEFT, RIGHT }
+enum class SetType { WARMUP, WORKING }
 
 @Serializable
 enum class DemoPhase { SETUP, ECCENTRIC, STRETCH, CONCENTRIC }

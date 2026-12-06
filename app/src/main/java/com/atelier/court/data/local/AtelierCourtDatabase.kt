@@ -15,7 +15,7 @@ import androidx.room.TypeConverters
         MedalEntity::class, MedalUnlockEntity::class, SparkLedgerEntity::class,
         RewardItemEntity::class, RewardRedemptionEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 @TypeConverters(RoomConverters::class)
@@ -38,4 +38,5 @@ abstract class AtelierCourtDatabase : RoomDatabase() {
     abstract fun sparkLedger(): SparkLedgerDao
     abstract fun rewardItems(): RewardItemDao
     abstract fun rewardRedemptions(): RewardRedemptionDao
+    abstract fun backup(): BackupDao
 }
