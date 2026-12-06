@@ -1,0 +1,40 @@
+package com.atelier.court.data.seed
+
+import com.atelier.court.data.local.MediaTopic
+
+// Snapshot of the canonical Word document, used when the packaged asset is unavailable.
+internal val docMediaFallback = listOf(
+    DocMediaLink("rId8", "看示范", "https://www.youtube.com/watch?v=nfX7IFK9UNI", MediaTopic.EXERCISE_DEMO, "goblet_squat", "哑铃杯式深蹲"),
+    DocMediaLink("rId9", "看示范", "https://www.youtube.com/watch?v=0-DXJiceG-0", MediaTopic.EXERCISE_DEMO, "incline_db_chest_supported_row", "上斜凳胸托哑铃划船"),
+    DocMediaLink("rId10", "看示范", "https://www.youtube.com/watch?v=lRo9zZ7EwpM", MediaTopic.EXERCISE_DEMO, "machine_chest_press", "器械胸推"),
+    DocMediaLink("rId11", "看示范", "https://www.youtube.com/watch?v=ZpBJIRLGEgg", MediaTopic.EXERCISE_DEMO, "side_plank", "侧桥"),
+    DocMediaLink("rId12", "看示范", "https://www.youtube.com/watch?v=bcCpcDq5XUQ", MediaTopic.EXERCISE_DEMO, "db_overhead_extension", "哑铃过头臂屈伸"),
+    DocMediaLink("rId13", "NASM", "https://www.youtube.com/watch?v=cDGOn-yfKJA", MediaTopic.EXERCISE_DEMO, "leg_press", "腿举"),
+    DocMediaLink("rId14", "NASM", "https://www.youtube.com/watch?v=G5iP_YcDQdE", MediaTopic.EXERCISE_DEMO, "seated_leg_curl", "坐姿腿弯举"),
+    DocMediaLink("rId15", "NASM", "https://www.youtube.com/watch?v=URHdW9js6DM", MediaTopic.EXERCISE_DEMO, "low_step_up", "低台阶登阶"),
+    DocMediaLink("rId16", "看示范", "https://www.youtube.com/watch?v=tpOdOAj0OBk", MediaTopic.EXERCISE_DEMO, "standing_calf_raise", "站姿提踵"),
+    DocMediaLink("rId17", "看示范", "https://www.youtube.com/watch?v=LA6Uc5yIV1c", MediaTopic.EXERCISE_DEMO, "pallof_press", "绳索抗旋转推"),
+    DocMediaLink("rId18", "RP", "https://www.youtube.com/watch?v=0UBRfiO4zDs", MediaTopic.EXERCISE_DEMO, "chest_supported_row", "胸托划船"),
+    DocMediaLink("rId19", "谭成义", "https://www.douyin.com/video/7594285071629030769", MediaTopic.EXERCISE_DEMO, "neutral_lat_pulldown", "对握高位下拉"),
+    DocMediaLink("rId20", "谭成义", "https://www.douyin.com/video/7594285071629030769", MediaTopic.EXERCISE_DEMO, "narrow_seated_row", "窄距对握坐姿划船"),
+    DocMediaLink("rId21", "谭成义", "https://www.douyin.com/video/7594285071629030769", MediaTopic.EXERCISE_DEMO, "reverse_fly", "反向飞鸟"),
+    DocMediaLink("rId22", "NASM", "https://www.youtube.com/watch?v=CayG6UYqL8g", MediaTopic.EXERCISE_DEMO, "barbell_bench_press", "杠铃平板卧推"),
+    DocMediaLink("rId23", "RP", "https://www.youtube.com/watch?v=WvLMauqrnK8", MediaTopic.EXERCISE_DEMO, "machine_shoulder_press", "器械肩推"),
+    DocMediaLink("rId24", "RP", "https://www.youtube.com/watch?v=4hTUCDUQaNA", MediaTopic.EXERCISE_DEMO, "lateral_raise", "侧平举"),
+    DocMediaLink("rId25", "看示范", "https://www.youtube.com/watch?v=no691xJnIqA", MediaTopic.EXERCISE_DEMO, "triceps_pushdown", "绳索下压"),
+    DocMediaLink("rId26", "RP", "https://www.youtube.com/watch?v=kqidUIf1eJE", MediaTopic.EXERCISE_DEMO, "overhead_cable_extension", "绳索过头臂屈伸"),
+    DocMediaLink("rId27", "Cochrane 拉伸与运动后酸痛综述", "https://www.cochrane.org/evidence/CD004577_stretching-prevent-or-reduce-muscle-soreness-after-exercise", MediaTopic.WARMUP_AND_STRETCH),
+    DocMediaLink("rId28", "美国心脏协会热身与放松指南", "https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/warm-up-cool-down", MediaTopic.WARMUP_AND_STRETCH),
+    DocMediaLink("rId29", "Mayo Clinic 小腿与大腿前侧图解", "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848", MediaTopic.WARMUP_AND_STRETCH),
+    DocMediaLink("rId30", "Mayo Clinic 肩后侧、三头和胸部视频", "https://www.mayoclinic.org/healthy-lifestyle/adult-health/multimedia/shoulder-stretches/vid-20084699", MediaTopic.WARMUP_AND_STRETCH),
+    DocMediaLink("rId31", "蛋白质摄入研究", "https://pubmed.ncbi.nlm.nih.gov/28698222/", MediaTopic.NUTRITION),
+    DocMediaLink("rId32", "ISSN 营养时机立场文件", "https://link.springer.com/article/10.1186/s12970-017-0189-4", MediaTopic.NUTRITION),
+    DocMediaLink("rId33", "器械胸推示范", "https://www.youtube.com/watch?v=lRo9zZ7EwpM", MediaTopic.EXERCISE_DEMO, "machine_chest_press", "器械胸推"),
+    DocMediaLink("rId34", "器械与自由重量对照试验", "https://pubmed.ncbi.nlm.nih.gov/37535335/", MediaTopic.PROGRAMMING),
+    DocMediaLink("rId35", "坐姿腿弯举试验", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/", MediaTopic.PROGRAMMING),
+    DocMediaLink("rId36", "过头三头伸展试验", "https://pubmed.ncbi.nlm.nih.gov/35819335/", MediaTopic.PROGRAMMING),
+    DocMediaLink("rId37", "ACSM 抗阻训练立场文件", "https://pubmed.ncbi.nlm.nih.gov/41843416/", MediaTopic.PROGRAMMING),
+    DocMediaLink("rId38", "组间休息试验", "https://pubmed.ncbi.nlm.nih.gov/26605807/", MediaTopic.PROGRAMMING),
+    DocMediaLink("rId39", "运动后酸痛", "https://my.clevelandclinic.org/health/symptoms/delayed-onset-muscle-soreness", MediaTopic.PROGRAMMING),
+    DocMediaLink("rId40", "CDC 异常症状", "https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html", MediaTopic.PROGRAMMING),
+)

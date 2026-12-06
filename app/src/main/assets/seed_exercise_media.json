@@ -1,0 +1,240 @@
+[
+  {
+    "relationshipId": "rId8",
+    "label": "看示范",
+    "url": "https://www.youtube.com/watch?v=nfX7IFK9UNI",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "goblet_squat",
+    "exerciseName": "哑铃杯式深蹲"
+  },
+  {
+    "relationshipId": "rId9",
+    "label": "看示范",
+    "url": "https://www.youtube.com/watch?v=0-DXJiceG-0",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "incline_db_chest_supported_row",
+    "exerciseName": "上斜凳胸托哑铃划船"
+  },
+  {
+    "relationshipId": "rId10",
+    "label": "看示范",
+    "url": "https://www.youtube.com/watch?v=lRo9zZ7EwpM",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "machine_chest_press",
+    "exerciseName": "器械胸推"
+  },
+  {
+    "relationshipId": "rId11",
+    "label": "看示范",
+    "url": "https://www.youtube.com/watch?v=ZpBJIRLGEgg",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "side_plank",
+    "exerciseName": "侧桥"
+  },
+  {
+    "relationshipId": "rId12",
+    "label": "看示范",
+    "url": "https://www.youtube.com/watch?v=bcCpcDq5XUQ",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "db_overhead_extension",
+    "exerciseName": "哑铃过头臂屈伸"
+  },
+  {
+    "relationshipId": "rId13",
+    "label": "NASM",
+    "url": "https://www.youtube.com/watch?v=cDGOn-yfKJA",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "leg_press",
+    "exerciseName": "腿举"
+  },
+  {
+    "relationshipId": "rId14",
+    "label": "NASM",
+    "url": "https://www.youtube.com/watch?v=G5iP_YcDQdE",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "seated_leg_curl",
+    "exerciseName": "坐姿腿弯举"
+  },
+  {
+    "relationshipId": "rId15",
+    "label": "NASM",
+    "url": "https://www.youtube.com/watch?v=URHdW9js6DM",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "low_step_up",
+    "exerciseName": "低台阶登阶"
+  },
+  {
+    "relationshipId": "rId16",
+    "label": "看示范",
+    "url": "https://www.youtube.com/watch?v=tpOdOAj0OBk",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "standing_calf_raise",
+    "exerciseName": "站姿提踵"
+  },
+  {
+    "relationshipId": "rId17",
+    "label": "看示范",
+    "url": "https://www.youtube.com/watch?v=LA6Uc5yIV1c",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "pallof_press",
+    "exerciseName": "绳索抗旋转推"
+  },
+  {
+    "relationshipId": "rId18",
+    "label": "RP",
+    "url": "https://www.youtube.com/watch?v=0UBRfiO4zDs",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "chest_supported_row",
+    "exerciseName": "胸托划船"
+  },
+  {
+    "relationshipId": "rId19",
+    "label": "谭成义",
+    "url": "https://www.douyin.com/video/7594285071629030769",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "neutral_lat_pulldown",
+    "exerciseName": "对握高位下拉"
+  },
+  {
+    "relationshipId": "rId20",
+    "label": "谭成义",
+    "url": "https://www.douyin.com/video/7594285071629030769",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "narrow_seated_row",
+    "exerciseName": "窄距对握坐姿划船"
+  },
+  {
+    "relationshipId": "rId21",
+    "label": "谭成义",
+    "url": "https://www.douyin.com/video/7594285071629030769",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "reverse_fly",
+    "exerciseName": "反向飞鸟"
+  },
+  {
+    "relationshipId": "rId22",
+    "label": "NASM",
+    "url": "https://www.youtube.com/watch?v=CayG6UYqL8g",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "barbell_bench_press",
+    "exerciseName": "杠铃平板卧推"
+  },
+  {
+    "relationshipId": "rId23",
+    "label": "RP",
+    "url": "https://www.youtube.com/watch?v=WvLMauqrnK8",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "machine_shoulder_press",
+    "exerciseName": "器械肩推"
+  },
+  {
+    "relationshipId": "rId24",
+    "label": "RP",
+    "url": "https://www.youtube.com/watch?v=4hTUCDUQaNA",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "lateral_raise",
+    "exerciseName": "侧平举"
+  },
+  {
+    "relationshipId": "rId25",
+    "label": "看示范",
+    "url": "https://www.youtube.com/watch?v=no691xJnIqA",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "triceps_pushdown",
+    "exerciseName": "绳索下压"
+  },
+  {
+    "relationshipId": "rId26",
+    "label": "RP",
+    "url": "https://www.youtube.com/watch?v=kqidUIf1eJE",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "overhead_cable_extension",
+    "exerciseName": "绳索过头臂屈伸"
+  },
+  {
+    "relationshipId": "rId27",
+    "label": "Cochrane 拉伸与运动后酸痛综述",
+    "url": "https://www.cochrane.org/evidence/CD004577_stretching-prevent-or-reduce-muscle-soreness-after-exercise",
+    "topic": "WARMUP_AND_STRETCH"
+  },
+  {
+    "relationshipId": "rId28",
+    "label": "美国心脏协会热身与放松指南",
+    "url": "https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/warm-up-cool-down",
+    "topic": "WARMUP_AND_STRETCH"
+  },
+  {
+    "relationshipId": "rId29",
+    "label": "Mayo Clinic 小腿与大腿前侧图解",
+    "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848",
+    "topic": "WARMUP_AND_STRETCH"
+  },
+  {
+    "relationshipId": "rId30",
+    "label": "Mayo Clinic 肩后侧、三头和胸部视频",
+    "url": "https://www.mayoclinic.org/healthy-lifestyle/adult-health/multimedia/shoulder-stretches/vid-20084699",
+    "topic": "WARMUP_AND_STRETCH"
+  },
+  {
+    "relationshipId": "rId31",
+    "label": "蛋白质摄入研究",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+    "topic": "NUTRITION"
+  },
+  {
+    "relationshipId": "rId32",
+    "label": "ISSN 营养时机立场文件",
+    "url": "https://link.springer.com/article/10.1186/s12970-017-0189-4",
+    "topic": "NUTRITION"
+  },
+  {
+    "relationshipId": "rId33",
+    "label": "器械胸推示范",
+    "url": "https://www.youtube.com/watch?v=lRo9zZ7EwpM",
+    "topic": "EXERCISE_DEMO",
+    "exerciseId": "machine_chest_press",
+    "exerciseName": "器械胸推"
+  },
+  {
+    "relationshipId": "rId34",
+    "label": "器械与自由重量对照试验",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37535335/",
+    "topic": "PROGRAMMING"
+  },
+  {
+    "relationshipId": "rId35",
+    "label": "坐姿腿弯举试验",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/",
+    "topic": "PROGRAMMING"
+  },
+  {
+    "relationshipId": "rId36",
+    "label": "过头三头伸展试验",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+    "topic": "PROGRAMMING"
+  },
+  {
+    "relationshipId": "rId37",
+    "label": "ACSM 抗阻训练立场文件",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+    "topic": "PROGRAMMING"
+  },
+  {
+    "relationshipId": "rId38",
+    "label": "组间休息试验",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/",
+    "topic": "PROGRAMMING"
+  },
+  {
+    "relationshipId": "rId39",
+    "label": "运动后酸痛",
+    "url": "https://my.clevelandclinic.org/health/symptoms/delayed-onset-muscle-soreness",
+    "topic": "PROGRAMMING"
+  },
+  {
+    "relationshipId": "rId40",
+    "label": "CDC 异常症状",
+    "url": "https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html",
+    "topic": "PROGRAMMING"
+  }
+]

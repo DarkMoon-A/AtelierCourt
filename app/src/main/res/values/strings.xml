@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ATELIER COURT</string>
+    <string name="launch_subtitle">个人力量与体能训练</string>
+    <string name="launch_preparing">正在准备训练资料…</string>
+    <string name="launch_ready">离线训练资料已就绪</string>
+    <string name="launch_error">训练资料初始化失败</string>
+    <string name="launch_retry">重试</string>
+</resources>

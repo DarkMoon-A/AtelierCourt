@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="canvas_gallery">#F7F6F2</color>
+    <color name="ink_primary">#141518</color>
+    <color name="accent_court_orange">#E84E1B</color>
+
+    <style name="Theme.AtelierCourt" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/canvas_gallery</item>
+        <item name="android:statusBarColor">@color/canvas_gallery</item>
+        <item name="android:navigationBarColor">@color/canvas_gallery</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:colorAccent">@color/accent_court_orange</item>
+    </style>
+</resources>
