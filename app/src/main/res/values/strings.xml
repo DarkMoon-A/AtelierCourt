@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ATELIER COURT</string>
-    <string name="launch_subtitle">个人力量与体能训练</string>
     <string name="launch_preparing">正在准备训练资料…</string>
     <string name="launch_ready">离线训练资料已就绪</string>
     <string name="launch_error">训练资料初始化失败</string>
     <string name="launch_retry">重试</string>
+    <string name="gallery_title">画廊组件展厅</string>
+    <string name="gallery_load_youtube">加载在线示范</string>
+    <string name="gallery_youtube_loading">正在加载在线示范…</string>
+    <string name="gallery_youtube_error">在线示范暂不可用</string>
+    <string name="gallery_video_error">视频无法播放</string>
+    <string name="gallery_open_video">选择本地视频</string>
+    <string name="gallery_open_model">选择 GLB 文件</string>
+    <string name="gallery_model_empty">尚未选择本地 GLB 文件</string>
+    <string name="gallery_model_interface">已选择 GLB · 渲染接口待接入</string>
+    <string name="gallery_back_to_tempo">回到节奏画布</string>
 </resources>

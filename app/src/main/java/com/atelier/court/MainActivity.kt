@@ -8,7 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.atelier.court.ui.launch.LaunchScreen
+import com.atelier.court.ui.gallery.Phase3GalleryScreen
 import com.atelier.court.ui.launch.LaunchViewModel
 import com.atelier.court.ui.theme.AtelierCourtTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
         val viewModel = ViewModelProvider(this)[LaunchViewModel::class.java]
         setContent {
             AtelierCourtTheme {
-                LaunchScreen(viewModel.state.collectAsStateWithLifecycle().value, viewModel::prepare)
+                Phase3GalleryScreen(viewModel.state.collectAsStateWithLifecycle().value, viewModel::prepare)
             }
         }
     }

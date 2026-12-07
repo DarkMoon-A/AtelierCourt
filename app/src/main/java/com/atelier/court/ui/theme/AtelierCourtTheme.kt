@@ -1,93 +1,131 @@
 package com.atelier.court.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.atelier.court.R
 
-private val SurfacePaper = Color.White
-private val SurfaceStone = Color(0xFFEFECE6)
-private val BorderHairline = Color(0xFFE4E1DA)
-private val InkSecondary = Color(0xFF6D7078)
-private val AccentOrangeTint = Color(0xFFFCECE6)
+val CanvasGallery = Color(0xFFF7F6F2)
+val SurfacePaper = Color(0xFFFFFFFF)
+val SurfaceStone = Color(0xFFEFECE6)
+val BorderHairline = Color(0xFFE4E1DA)
+val InkPrimary = Color(0xFF141518)
+val InkSecondary = Color(0xFF6D7078)
+val InkTertiary = Color(0xFFA1A4AC)
+val AccentCourtOrange = Color(0xFFE84E1B)
+val AccentOrangeTint = Color(0xFFFCECE6)
+val SemanticSage = Color(0xFF2E7D6B)
+val SemanticOchre = Color(0xFFB4691E)
+val PhaseSlateBlue = Color(0xFF3B6B8C)
 
-private val launchTypography = Typography(
-    displaySmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 36.sp,
-        lineHeight = 42.sp,
-        letterSpacing = 0.8.sp,
-        fontFeatureSettings = "tnum",
-    ),
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        fontFeatureSettings = "tnum",
-    ),
-    bodyMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontSize = 14.sp,
-        lineHeight = 22.sp,
-        fontFeatureSettings = "tnum",
-    ),
-    labelLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        fontFeatureSettings = "tnum",
-    ),
+class AtelierColors internal constructor() {
+    val canvas = CanvasGallery
+    val paper = SurfacePaper
+    val stone = SurfaceStone
+    val border = BorderHairline
+    val ink = InkPrimary
+    val secondaryInk = InkSecondary
+    val tertiaryInk = InkTertiary
+    val orange = AccentCourtOrange
+    val orangeTint = AccentOrangeTint
+    val sage = SemanticSage
+    val ochre = SemanticOchre
+    val slate = PhaseSlateBlue
+}
+
+private val tabular = TextStyle(fontFamily = FontFamily.SansSerif, fontFeatureSettings = "tnum")
+
+class AtelierTypography internal constructor() {
+    val display = tabular.copy(fontSize = 38.sp, lineHeight = 43.sp, fontWeight = FontWeight.Bold, letterSpacing = (-1).sp)
+    val heading = tabular.copy(fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.SemiBold)
+    val body = tabular.copy(fontSize = 14.sp, lineHeight = 21.sp)
+    val label = tabular.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
+    val eyebrow = tabular.copy(fontSize = 10.sp, lineHeight = 15.sp, letterSpacing = 1.4.sp)
+    val number = tabular.copy(fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Medium)
+    val timer = number.copy(fontSize = 42.sp, lineHeight = 46.sp)
+}
+
+class AtelierShapes internal constructor() {
+    val card = RoundedCornerShape(20.dp)
+    val control = RoundedCornerShape(12.dp)
+    val capsule = RoundedCornerShape(999.dp)
+}
+
+class AtelierSpacing internal constructor() {
+    val page = 20.dp
+    val section = 24.dp
+    val card = 18.dp
+    val gap = 8.dp
+    val hairline = 0.8.dp
+    val touch = 48.dp
+}
+
+private val colors = AtelierColors()
+private val typography = AtelierTypography()
+private val shapes = AtelierShapes()
+private val spacing = AtelierSpacing()
+private val LocalColors = staticCompositionLocalOf { colors }
+private val LocalTypography = staticCompositionLocalOf { typography }
+private val LocalShapes = staticCompositionLocalOf { shapes }
+private val LocalSpacing = staticCompositionLocalOf { spacing }
+
+object AtelierTheme {
+    val colors: AtelierColors @Composable get() = LocalColors.current
+    val typography: AtelierTypography @Composable get() = LocalTypography.current
+    val shapes: AtelierShapes @Composable get() = LocalShapes.current
+    val spacing: AtelierSpacing @Composable get() = LocalSpacing.current
+}
+
+private val galleryScheme = lightColorScheme(
+    primary = AccentCourtOrange, onPrimary = SurfacePaper,
+    primaryContainer = AccentOrangeTint, onPrimaryContainer = InkPrimary,
+    secondary = InkSecondary, onSecondary = SurfacePaper,
+    secondaryContainer = SurfaceStone, onSecondaryContainer = InkPrimary,
+    tertiary = SemanticSage, onTertiary = SurfacePaper,
+    tertiaryContainer = SurfaceStone, onTertiaryContainer = InkPrimary,
+    background = CanvasGallery, onBackground = InkPrimary,
+    surface = SurfacePaper, onSurface = InkPrimary,
+    surfaceVariant = SurfaceStone, onSurfaceVariant = InkSecondary,
+    surfaceTint = AccentCourtOrange, inverseSurface = InkPrimary,
+    inverseOnSurface = CanvasGallery, inversePrimary = AccentOrangeTint,
+    error = SemanticOchre, onError = SurfacePaper,
+    errorContainer = AccentOrangeTint, onErrorContainer = InkPrimary,
+    outline = InkSecondary, outlineVariant = BorderHairline, scrim = InkPrimary,
+    surfaceBright = SurfacePaper, surfaceDim = SurfaceStone,
+    surfaceContainerLowest = SurfacePaper, surfaceContainerLow = CanvasGallery,
+    surfaceContainer = CanvasGallery, surfaceContainerHigh = SurfaceStone, surfaceContainerHighest = SurfaceStone,
 )
 
 @Composable
 fun AtelierCourtTheme(content: @Composable () -> Unit) {
-    val canvas = colorResource(R.color.canvas_gallery)
-    val ink = colorResource(R.color.ink_primary)
-    val accent = colorResource(R.color.accent_court_orange)
-    MaterialTheme(
-        colorScheme = lightColorScheme(
-            primary = accent,
-            onPrimary = ink,
-            primaryContainer = AccentOrangeTint,
-            onPrimaryContainer = ink,
-            inversePrimary = AccentOrangeTint,
-            secondary = InkSecondary,
-            onSecondary = SurfacePaper,
-            secondaryContainer = SurfaceStone,
-            onSecondaryContainer = ink,
-            tertiary = InkSecondary,
-            onTertiary = SurfacePaper,
-            tertiaryContainer = SurfaceStone,
-            onTertiaryContainer = ink,
-            background = canvas,
-            onBackground = ink,
-            surface = SurfacePaper,
-            onSurface = ink,
-            surfaceVariant = SurfaceStone,
-            onSurfaceVariant = InkSecondary,
-            surfaceTint = accent,
-            inverseSurface = ink,
-            inverseOnSurface = canvas,
-            outline = InkSecondary,
-            outlineVariant = BorderHairline,
-            surfaceContainerLowest = SurfacePaper,
-            surfaceContainerLow = canvas,
-            surfaceContainer = canvas,
-            surfaceContainerHigh = SurfaceStone,
-            surfaceContainerHighest = SurfaceStone,
-            surfaceBright = SurfacePaper,
-            surfaceDim = SurfaceStone,
-        ),
-        typography = launchTypography,
-        content = content,
-    )
+    CompositionLocalProvider(
+        LocalColors provides colors, LocalTypography provides typography,
+        LocalShapes provides shapes, LocalSpacing provides spacing,
+    ) {
+        val type = AtelierTheme.typography
+        val form = AtelierTheme.shapes
+        MaterialTheme(
+            colorScheme = galleryScheme,
+            typography = Typography(
+                displayLarge = type.display, displayMedium = type.display, displaySmall = type.display,
+                headlineLarge = type.heading, headlineMedium = type.heading, headlineSmall = type.heading,
+                titleLarge = type.heading, titleMedium = type.body, titleSmall = type.label,
+                bodyLarge = type.body, bodyMedium = type.body, bodySmall = type.label,
+                labelLarge = type.label, labelMedium = type.label, labelSmall = type.eyebrow,
+            ),
+            shapes = Shapes(extraSmall = form.control, small = form.control, medium = form.card,
+                large = form.card, extraLarge = form.card),
+            content = content,
+        )
+    }
 }
