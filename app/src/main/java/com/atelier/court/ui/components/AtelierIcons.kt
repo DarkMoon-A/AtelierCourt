@@ -47,8 +47,8 @@ object AtelierIcons {
     }
     val Reset = icon("Reset") {
         moveTo(4f, 12f)
-        cubicTo(4f, 3f, 20f, 2f, 20f, 12f)
-        cubicTo(20f, 21f, 7f, 22f, 5f, 15f)
+        curveTo(4f, 3f, 20f, 2f, 20f, 12f)
+        curveTo(20f, 21f, 7f, 22f, 5f, 15f)
         moveTo(4f, 6f)
         lineTo(4f, 12f)
         lineTo(10f, 12f)
@@ -63,9 +63,9 @@ object AtelierIcons {
     val SoundOn = icon("SoundOn") {
         speaker()
         moveTo(16f, 8f)
-        cubicTo(19f, 10f, 19f, 14f, 16f, 16f)
+        curveTo(19f, 10f, 19f, 14f, 16f, 16f)
         moveTo(19f, 5f)
-        cubicTo(23f, 8f, 23f, 16f, 19f, 19f)
+        curveTo(23f, 8f, 23f, 16f, 19f, 19f)
     }
     val SoundOff = icon("SoundOff") {
         speaker()
@@ -107,7 +107,7 @@ object AtelierIcons {
         close()
         moveTo(9f, 10f)
         lineTo(9f, 7f)
-        cubicTo(9f, 3f, 15f, 3f, 15f, 7f)
+        curveTo(9f, 3f, 15f, 3f, 15f, 7f)
         lineTo(15f, 10f)
     }
     val Close = icon("Close") {
