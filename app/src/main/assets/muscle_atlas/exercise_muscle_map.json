@@ -1,0 +1,1304 @@
+{
+  "schemaVersion": 1,
+  "canvasPixels": [
+    1200,
+    2400
+  ],
+  "baseViews": {
+    "anterior": "muscle_atlas/front/anterior_base.webp",
+    "posterior": "muscle_atlas/back/posterior_base.webp"
+  },
+  "layers": {
+    "pectorals": {
+      "label": "胸大肌",
+      "view": "正面",
+      "path": "muscle_atlas/front/pectorals.webp",
+      "side": "ANTERIOR"
+    },
+    "anterior_deltoids": {
+      "label": "三角肌前束",
+      "view": "正面",
+      "path": "muscle_atlas/front/anterior_deltoids.webp",
+      "side": "ANTERIOR"
+    },
+    "lateral_deltoids": {
+      "label": "三角肌中束",
+      "view": "正面",
+      "path": "muscle_atlas/front/lateral_deltoids.webp",
+      "side": "ANTERIOR"
+    },
+    "biceps": {
+      "label": "肱二头肌",
+      "view": "正面",
+      "path": "muscle_atlas/front/biceps.webp",
+      "side": "ANTERIOR"
+    },
+    "forearms": {
+      "label": "前臂肌群",
+      "view": "正面",
+      "path": "muscle_atlas/front/forearms.webp",
+      "side": "ANTERIOR"
+    },
+    "rectus_abdominis": {
+      "label": "腹直肌",
+      "view": "正面",
+      "path": "muscle_atlas/front/rectus_abdominis.webp",
+      "side": "ANTERIOR"
+    },
+    "obliques": {
+      "label": "腹斜肌",
+      "view": "正面",
+      "path": "muscle_atlas/front/obliques.webp",
+      "side": "ANTERIOR"
+    },
+    "quadriceps": {
+      "label": "股四头肌",
+      "view": "正面",
+      "path": "muscle_atlas/front/quadriceps.webp",
+      "side": "ANTERIOR"
+    },
+    "tibialis_anterior": {
+      "label": "胫骨前肌",
+      "view": "正面",
+      "path": "muscle_atlas/front/tibialis_anterior.webp",
+      "side": "ANTERIOR"
+    },
+    "upper_back": {
+      "label": "上背及斜方肌",
+      "view": "背面",
+      "path": "muscle_atlas/back/upper_back.webp",
+      "side": "POSTERIOR"
+    },
+    "latissimus": {
+      "label": "背阔肌",
+      "view": "背面",
+      "path": "muscle_atlas/back/latissimus.webp",
+      "side": "POSTERIOR"
+    },
+    "posterior_deltoids": {
+      "label": "三角肌后束",
+      "view": "背面",
+      "path": "muscle_atlas/back/posterior_deltoids.webp",
+      "side": "POSTERIOR"
+    },
+    "triceps": {
+      "label": "肱三头肌",
+      "view": "背面",
+      "path": "muscle_atlas/back/triceps.webp",
+      "side": "POSTERIOR"
+    },
+    "lower_back": {
+      "label": "腰部竖脊肌",
+      "view": "背面",
+      "path": "muscle_atlas/back/lower_back.webp",
+      "side": "POSTERIOR"
+    },
+    "glutes": {
+      "label": "臀肌",
+      "view": "背面",
+      "path": "muscle_atlas/back/glutes.webp",
+      "side": "POSTERIOR"
+    },
+    "hamstrings": {
+      "label": "腘绳肌",
+      "view": "背面",
+      "path": "muscle_atlas/back/hamstrings.webp",
+      "side": "POSTERIOR"
+    },
+    "calves": {
+      "label": "小腿后侧肌群",
+      "view": "背面",
+      "path": "muscle_atlas/back/calves.webp",
+      "side": "POSTERIOR"
+    }
+  },
+  "exercises": [
+    {
+      "id": "leg_press",
+      "name": "腿举",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "下放至骨盆仍贴垫、膝盖舒服的深度。",
+      "note": null
+    },
+    {
+      "id": "seated_leg_curl",
+      "name": "坐姿腿弯举",
+      "group": "力量训练",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "calves"
+      ],
+      "cue": "固定大腿，屈膝发力，回程保持控制。",
+      "note": null
+    },
+    {
+      "id": "low_step_up",
+      "name": "低台阶登阶",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "从轻重量开始，前脚踩实，由台阶上的腿发力。",
+      "note": null
+    },
+    {
+      "id": "standing_calf_raise",
+      "name": "站姿提踵",
+      "group": "力量训练",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "cue": "平稳升降，脚跟下放时保持前脚掌压力。",
+      "note": null
+    },
+    {
+      "id": "pallof_press",
+      "name": "绳索抗旋转推",
+      "group": "力量训练",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "rectus_abdominis"
+      ],
+      "cue": "绳索与胸等高，推远双手时保持躯干正对前方。",
+      "note": null
+    },
+    {
+      "id": "chest_supported_row",
+      "name": "胸托划船",
+      "group": "力量训练",
+      "primary": [
+        "upper_back",
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps",
+        "posterior_deltoids"
+      ],
+      "cue": "胸部贴垫，肘略外展，拉向下胸。",
+      "note": null
+    },
+    {
+      "id": "neutral_lat_pulldown",
+      "name": "对握高位下拉",
+      "group": "力量训练",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps"
+      ],
+      "cue": "肘沿身体两侧向下，保持躯干角度稳定。",
+      "note": null
+    },
+    {
+      "id": "narrow_seated_row",
+      "name": "窄距对握坐姿划船",
+      "group": "力量训练",
+      "primary": [
+        "latissimus",
+        "upper_back"
+      ],
+      "secondary": [
+        "biceps",
+        "forearms"
+      ],
+      "cue": "肘贴近身体拉向腰侧，躯干稳定。",
+      "note": null
+    },
+    {
+      "id": "reverse_fly",
+      "name": "反向飞鸟",
+      "group": "力量训练",
+      "primary": [
+        "posterior_deltoids"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "cue": "轻重量外展上臂，肩膀保持放松。",
+      "note": null
+    },
+    {
+      "id": "barbell_bench_press",
+      "name": "杠铃平板卧推",
+      "group": "力量训练",
+      "primary": [
+        "pectorals"
+      ],
+      "secondary": [
+        "triceps",
+        "anterior_deltoids"
+      ],
+      "cue": "肩背与脚掌稳定，受控下放至胸部再推起。",
+      "note": null
+    },
+    {
+      "id": "machine_shoulder_press",
+      "name": "器械肩推",
+      "group": "力量训练",
+      "primary": [
+        "anterior_deltoids",
+        "lateral_deltoids"
+      ],
+      "secondary": [
+        "triceps"
+      ],
+      "cue": "调节座椅使握把在肩附近，肩背贴垫，保持肋骨稳定。",
+      "note": null
+    },
+    {
+      "id": "lateral_raise",
+      "name": "侧平举",
+      "group": "力量训练",
+      "primary": [
+        "lateral_deltoids"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "cue": "微屈肘，在肩胛平面抬起，平稳回落。",
+      "note": null
+    },
+    {
+      "id": "triceps_pushdown",
+      "name": "绳索下压（直杆）",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "上臂靠近身体，平稳伸直肘部。",
+      "note": null
+    },
+    {
+      "id": "overhead_cable_extension",
+      "name": "绳索过头臂屈伸（直杆／曲杆）",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "上臂保持上举，屈肘至舒适拉伸位后伸肘。",
+      "note": null
+    },
+    {
+      "id": "barbell_squat",
+      "name": "杠铃深蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "cue": "调好安全杠，躯干撑稳，保持全脚掌着地。",
+      "note": null
+    },
+    {
+      "id": "goblet_squat",
+      "name": "哑铃杯式深蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "rectus_abdominis"
+      ],
+      "cue": "哑铃抱在胸前，脚掌压实，膝盖沿脚尖方向屈伸。",
+      "note": null
+    },
+    {
+      "id": "incline_db_chest_supported_row",
+      "name": "上斜凳胸托哑铃划船",
+      "group": "力量训练",
+      "primary": [
+        "upper_back",
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps",
+        "posterior_deltoids"
+      ],
+      "cue": "胸贴上斜凳，肘向后划，保持颈部自然。",
+      "note": null
+    },
+    {
+      "id": "machine_chest_press",
+      "name": "器械胸推",
+      "group": "力量训练",
+      "primary": [
+        "pectorals"
+      ],
+      "secondary": [
+        "triceps",
+        "anterior_deltoids"
+      ],
+      "cue": "调座使握把约在胸部高度，先用较轻配重试推。",
+      "note": null
+    },
+    {
+      "id": "side_plank",
+      "name": "侧桥",
+      "group": "力量训练",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "glutes",
+        "rectus_abdominis"
+      ],
+      "cue": "肘在肩正下方，抬髋使头、躯干和腿接成直线。",
+      "note": null
+    },
+    {
+      "id": "db_overhead_extension",
+      "name": "哑铃过头臂屈伸",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "双手托住哑铃，上臂保持上举，在舒适范围屈伸肘部。",
+      "note": null
+    },
+    {
+      "id": "wide_lat_pulldown",
+      "name": "宽距高位下拉",
+      "group": "力量训练",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps",
+        "upper_back"
+      ],
+      "cue": "用舒适的宽握，肘向下拉，回程允许肩胛上旋。",
+      "note": "源表也列出大圆肌，当前图谱未单独点亮。"
+    },
+    {
+      "id": "half_kneeling_single_lat_pulldown",
+      "name": "半跪姿单臂高位下拉",
+      "group": "力量训练",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps",
+        "obliques"
+      ],
+      "cue": "半跪固定骨盆，单臂肘部向同侧髋移动。",
+      "note": "源表也列出大圆肌，当前图谱未单独点亮。"
+    },
+    {
+      "id": "meadows_row",
+      "name": "梅多斯划船（Meadows Row）",
+      "group": "力量训练",
+      "primary": [
+        "upper_back",
+        "latissimus"
+      ],
+      "secondary": [],
+      "cue": "地雷管固定杠铃一端，髋部支撑，单臂沿自然路径拉动。",
+      "note": null
+    },
+    {
+      "id": "wide_seated_cable_row",
+      "name": "宽距绳索坐姿划船",
+      "group": "力量训练",
+      "primary": [
+        "upper_back",
+        "posterior_deltoids"
+      ],
+      "secondary": [],
+      "cue": "宽握让肘适度打开，握把拉向下胸。",
+      "note": null
+    },
+    {
+      "id": "wide_pull_up",
+      "name": "宽距引体向上",
+      "group": "力量训练",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps",
+        "upper_back"
+      ],
+      "cue": "从稳定悬垂开始，肘向下拉，控制下降。",
+      "note": "源表也列出大圆肌，当前图谱未单独点亮。"
+    },
+    {
+      "id": "neutral_pull_up",
+      "name": "对握引体向上",
+      "group": "力量训练",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps"
+      ],
+      "cue": "对握起拉，保持躯干稳定和完整回程。",
+      "note": null
+    },
+    {
+      "id": "cross_body_lat_pulldown",
+      "name": "跨体绳索下拉",
+      "group": "力量训练",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [],
+      "cue": "从身体对侧上方开始，肘向同侧髋下拉。",
+      "note": null
+    },
+    {
+      "id": "deficit_pendlay_row",
+      "name": "赤字潘德雷划船",
+      "group": "力量训练",
+      "primary": [
+        "upper_back",
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps",
+        "lower_back"
+      ],
+      "cue": "站在稳固的低垫上，髋铰链保持背部稳定，每次从静止起拉。",
+      "note": null
+    },
+    {
+      "id": "one_arm_db_row",
+      "name": "单臂哑铃划船",
+      "group": "力量训练",
+      "primary": [
+        "latissimus",
+        "upper_back"
+      ],
+      "secondary": [],
+      "cue": "借凳支撑，肘朝髋部拉，回程让肩胛自然前伸。",
+      "note": null
+    },
+    {
+      "id": "kroc_row",
+      "name": "Kroc 划船",
+      "group": "力量训练",
+      "primary": [
+        "upper_back",
+        "latissimus"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "cue": "单手支撑，负重沿可控轨迹拉向身侧，回程保留活动幅度。",
+      "note": null
+    },
+    {
+      "id": "seated_cable_face_pull",
+      "name": "坐姿绳索面拉",
+      "group": "力量训练",
+      "primary": [
+        "posterior_deltoids"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "cue": "坐稳后将绳拉向眼前，两手向两侧分开。",
+      "note": null
+    },
+    {
+      "id": "supine_cable_face_pull",
+      "name": "仰卧绳索面拉",
+      "group": "力量训练",
+      "primary": [
+        "posterior_deltoids"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "cue": "仰卧稳定躯干，将绳拉向脸部两侧。",
+      "note": null
+    },
+    {
+      "id": "straight_arm_pulldown",
+      "name": "绳索直臂下压",
+      "group": "力量训练",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [],
+      "cue": "肘保持微屈，从肩关节带动双手下压至大腿前。",
+      "note": "源表也列出大圆肌，当前图谱未单独点亮。"
+    },
+    {
+      "id": "db_pullover",
+      "name": "哑铃仰卧拉举",
+      "group": "力量训练",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [
+        "pectorals"
+      ],
+      "cue": "肘微屈，上臂向头后移动至肩部舒适范围，再拉回。",
+      "note": null
+    },
+    {
+      "id": "hack_squat",
+      "name": "哈克深蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "肩背贴垫，屈髋屈膝下放，保持全脚掌接触踏板。",
+      "note": null
+    },
+    {
+      "id": "high_bar_squat",
+      "name": "高杠杠铃背蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "杠放在斜方肌上部，躯干撑稳，脚掌保持贴地。",
+      "note": null
+    },
+    {
+      "id": "pendulum_squat",
+      "name": "钟摆深蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "背贴垫，沿器械弧线下蹲至可控深度。",
+      "note": null
+    },
+    {
+      "id": "smith_squat",
+      "name": "史密斯深蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "先设安全限位，按导轨角度选择能稳定屈伸的站位。",
+      "note": null
+    },
+    {
+      "id": "bulgarian_split_squat",
+      "name": "保加利亚分腿蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "后脚搁在低凳，前脚踩实，沿前腿可控范围下蹲。",
+      "note": null
+    },
+    {
+      "id": "front_squat",
+      "name": "杠铃前蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps"
+      ],
+      "secondary": [
+        "glutes",
+        "rectus_abdominis",
+        "upper_back"
+      ],
+      "cue": "杠放在肩前，保持肘抬高，脚掌稳定。",
+      "note": null
+    },
+    {
+      "id": "low_bar_squat",
+      "name": "低杠深蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "cue": "杠放肩胛棘下方，髋和膝协调屈伸。",
+      "note": null
+    },
+    {
+      "id": "inclined_leg_press",
+      "name": "45° 腿举",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "背臀贴垫，沿斜轨受控下放，用全脚掌推起。",
+      "note": null
+    },
+    {
+      "id": "reclined_leg_extension",
+      "name": "靠背后倾坐姿腿屈伸",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps"
+      ],
+      "secondary": [],
+      "cue": "在器械允许范围内后倾靠背，膝对转轴，平稳屈伸。",
+      "note": null
+    },
+    {
+      "id": "reverse_nordic",
+      "name": "反向北欧腿屈伸",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps"
+      ],
+      "secondary": [],
+      "cue": "跪垫上夹紧臀部，从膝处控制整体后倾并返回。",
+      "note": null
+    },
+    {
+      "id": "lunge",
+      "name": "弓步蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [],
+      "cue": "迈步后用前脚全掌承重，膝盖随脚尖方向弯曲。",
+      "note": null
+    },
+    {
+      "id": "sissy_squat",
+      "name": "西斯深蹲",
+      "group": "力量训练",
+      "primary": [
+        "quadriceps"
+      ],
+      "secondary": [],
+      "cue": "握支撑物保持平衡，在膝部舒适范围内屈伸。",
+      "note": null
+    },
+    {
+      "id": "ez_skull_crusher",
+      "name": "EZ 杆仰卧臂屈伸",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "让杆沿弧线移向头后，伸肘回到上方。",
+      "note": null
+    },
+    {
+      "id": "rope_overhead_extension",
+      "name": "绳索过头臂屈伸（绳柄）",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "握住绳柄两端，在上臂上举时完成平稳屈伸。",
+      "note": null
+    },
+    {
+      "id": "katana_extension",
+      "name": "武士刀绳索臂屈伸",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "背向滑轮，将绳索从肩后斜向上前方伸出。",
+      "note": null
+    },
+    {
+      "id": "one_arm_db_overhead_extension",
+      "name": "单臂哑铃过头臂屈伸",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "单手上举哑铃，稳住上臂后屈伸肘部。",
+      "note": null
+    },
+    {
+      "id": "db_skull_crusher",
+      "name": "哑铃仰卧臂屈伸",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "两侧独立屈肘，哑铃沿头侧下放再伸肘。",
+      "note": null
+    },
+    {
+      "id": "smith_jm_press",
+      "name": "史密斯 JM 推",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "设好限位，肘在舒适范围前移，压下再伸肘。",
+      "note": null
+    },
+    {
+      "id": "cable_kickback",
+      "name": "绳索后踢",
+      "group": "力量训练",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "cue": "上臂保持在躯干后侧，沿绳索阻力方向伸肘。",
+      "note": null
+    },
+    {
+      "id": "close_grip_bench_press",
+      "name": "窄距卧推",
+      "group": "力量训练",
+      "primary": [
+        "triceps",
+        "pectorals"
+      ],
+      "secondary": [
+        "anterior_deltoids"
+      ],
+      "cue": "握距约肩宽，稳定手腕，肘部随下放自然靠近躯干。",
+      "note": null
+    },
+    {
+      "id": "cable_lateral_raise",
+      "name": "绳索侧平举（滑轮手部高度）",
+      "group": "力量训练",
+      "primary": [
+        "lateral_deltoids"
+      ],
+      "secondary": [],
+      "cue": "滑轮调至手自然下垂的高度，受控侧举。",
+      "note": null
+    },
+    {
+      "id": "cable_y_raise",
+      "name": "绳索 Y 字平举",
+      "group": "力量训练",
+      "primary": [
+        "lateral_deltoids",
+        "anterior_deltoids"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "cue": "双臂沿斜上方抬成 Y 形，允许肩胛自然转动。",
+      "note": null
+    },
+    {
+      "id": "dual_behind_back_cuffed_raise",
+      "name": "背后扣腕双侧绳索侧平举",
+      "group": "力量训练",
+      "primary": [
+        "lateral_deltoids"
+      ],
+      "secondary": [],
+      "cue": "腕带从背后连接交叉绳索，两侧同步抬起。",
+      "note": null
+    },
+    {
+      "id": "side_seated_reverse_pec_deck",
+      "name": "侧坐单臂反向蝴蝶机",
+      "group": "力量训练",
+      "primary": [
+        "posterior_deltoids"
+      ],
+      "secondary": [],
+      "cue": "侧坐贴稳靠垫，单臂沿肩水平外展。",
+      "note": null
+    },
+    {
+      "id": "reverse_cable_crossover",
+      "name": "反向绳索交叉飞鸟",
+      "group": "力量训练",
+      "primary": [
+        "posterior_deltoids"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "cue": "交叉握持绳索，肘微屈，将双手向两侧打开。",
+      "note": null
+    },
+    {
+      "id": "standing_machine_lateral_raise",
+      "name": "站姿器械侧平举",
+      "group": "力量训练",
+      "primary": [
+        "lateral_deltoids"
+      ],
+      "secondary": [],
+      "cue": "调整支点高度，以肘带动扶垫抬起。",
+      "note": null
+    },
+    {
+      "id": "seated_db_shoulder_press",
+      "name": "坐姿哑铃肩推",
+      "group": "力量训练",
+      "primary": [
+        "anterior_deltoids",
+        "lateral_deltoids"
+      ],
+      "secondary": [
+        "triceps"
+      ],
+      "cue": "靠背支撑躯干，哑铃从肩侧向上推。",
+      "note": null
+    },
+    {
+      "id": "lean_in_db_lateral_raise",
+      "name": "向内倾斜哑铃侧平举",
+      "group": "力量训练",
+      "primary": [
+        "lateral_deltoids"
+      ],
+      "secondary": [],
+      "cue": "扶稳支架并向内侧倾斜，在受控范围抬起外侧手臂。",
+      "note": null
+    },
+    {
+      "id": "arnold_side_lying_raise",
+      "name": "阿诺德侧卧哑铃侧平举",
+      "group": "力量训练",
+      "primary": [
+        "lateral_deltoids"
+      ],
+      "secondary": [],
+      "cue": "侧卧固定躯干，哑铃从身前沿侧举路径抬起。",
+      "note": null
+    },
+    {
+      "id": "cable_face_pull",
+      "name": "绳索面拉",
+      "group": "力量训练",
+      "primary": [
+        "posterior_deltoids"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "cue": "绳索调至面部附近，拉向两颊时保持颈部自然。",
+      "note": null
+    },
+    {
+      "id": "shred_jog",
+      "name": "渐进慢跑",
+      "group": "篮球热身",
+      "primary": [
+        "calves",
+        "quadriceps"
+      ],
+      "secondary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "cue": "从轻松慢跑开始，身体热起来后再提高速度。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_shuffle",
+      "name": "前跑与后退斜向滑步",
+      "group": "篮球热身",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "calves",
+        "obliques"
+      ],
+      "cue": "小幅屈髋屈膝，后退变向时膝与脚尖同向。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_carioca",
+      "name": "前跑与后退斜向交叉步（Carioca）",
+      "group": "篮球热身",
+      "primary": [
+        "glutes",
+        "obliques"
+      ],
+      "secondary": [
+        "quadriceps",
+        "calves"
+      ],
+      "cue": "交叉步控制髋部旋转，换向前放慢。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_skip",
+      "name": "前后弹跳步",
+      "group": "篮球热身",
+      "primary": [
+        "calves",
+        "quadriceps"
+      ],
+      "secondary": [
+        "glutes",
+        "tibialis_anterior"
+      ],
+      "cue": "前进后退交替，脚下轻快，落地柔和。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_lateral_skip",
+      "name": "侧向弹跳步",
+      "group": "篮球热身",
+      "primary": [
+        "calves",
+        "glutes"
+      ],
+      "secondary": [
+        "quadriceps",
+        "obliques"
+      ],
+      "cue": "向两侧轻跳移动，躯干保持稳定。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_forward_hop",
+      "name": "单脚前后越线跳",
+      "group": "篮球热身",
+      "primary": [
+        "calves",
+        "quadriceps"
+      ],
+      "secondary": [
+        "glutes",
+        "tibialis_anterior"
+      ],
+      "cue": "低幅度越线，屈髋屈膝缓冲，膝对准脚尖。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_lateral_hop",
+      "name": "单脚左右越线跳",
+      "group": "篮球热身",
+      "primary": [
+        "calves",
+        "glutes"
+      ],
+      "secondary": [
+        "quadriceps",
+        "obliques"
+      ],
+      "cue": "降低跳幅，先稳住单脚落地，再跳回。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_squat_jump",
+      "name": "双脚蹲跳与前向落地缓冲",
+      "group": "篮球热身",
+      "primary": [
+        "quadriceps",
+        "glutes",
+        "calves"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "cue": "先练原地蹲跳，双脚轻落并屈髋屈膝；小幅前跳时保持膝对准脚尖。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_skater_jump",
+      "name": "横向滑冰跳与落地缓冲",
+      "group": "篮球热身",
+      "primary": [
+        "glutes",
+        "quadriceps"
+      ],
+      "secondary": [
+        "calves",
+        "obliques"
+      ],
+      "cue": "侧跳后用落地侧屈髋屈膝缓冲，稳住膝盖和骨盆。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_plank",
+      "name": "前臂平板",
+      "group": "篮球热身",
+      "primary": [
+        "rectus_abdominis",
+        "obliques"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "cue": "肘在肩下，腹部保持张力并自然呼吸。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_single_leg_plank",
+      "name": "单脚平板",
+      "group": "篮球热身",
+      "primary": [
+        "rectus_abdominis",
+        "obliques"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "cue": "从前臂平板交替抬脚，骨盆保持水平。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_side_plank",
+      "name": "前臂侧桥",
+      "group": "篮球热身",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "glutes",
+        "rectus_abdominis"
+      ],
+      "cue": "抬髋使躯干成直线，两侧交替。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_thread_plank",
+      "name": "穿针侧桥",
+      "group": "篮球热身",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "glutes",
+        "anterior_deltoids"
+      ],
+      "cue": "上侧手臂从躯干下方穿过，再转回，保持髋部高度。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_nordic",
+      "name": "北欧腿弯举",
+      "group": "篮球热身",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "calves"
+      ],
+      "cue": "由同伴固定脚踝，膝下垫软垫，逐渐增加向前下降的可控幅度。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_rotating_lunge",
+      "name": "前后行进弓步与转体",
+      "group": "篮球热身",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "obliques",
+        "calves"
+      ],
+      "cue": "前后行进时稳住前膝，到位再轻柔转体。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_knee_drive_lunge",
+      "name": "前后行进弓步抬膝举臂",
+      "group": "篮球热身",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "rectus_abdominis",
+        "calves"
+      ],
+      "cue": "由支撑脚推起，抬膝与举臂协调，先找回平衡再迈步。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_multi_lunge",
+      "name": "多方向弓步",
+      "group": "篮球热身",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "calves"
+      ],
+      "cue": "向前、侧、后方向迈步，保持支撑膝对准脚尖。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_side_lunge",
+      "name": "侧弓步与手臂绕环",
+      "group": "篮球热身",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "obliques",
+        "calves"
+      ],
+      "cue": "侧移屈髋，稳住支撑膝，再做平稳绕臂。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_balance_turn",
+      "name": "单腿平衡转体传球",
+      "group": "篮球热身",
+      "primary": [
+        "glutes",
+        "quadriceps"
+      ],
+      "secondary": [
+        "obliques",
+        "calves"
+      ],
+      "cue": "保持支撑脚全掌着地，转体时维持膝髋对线。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_balance_roll",
+      "name": "单腿平衡滚球",
+      "group": "篮球热身",
+      "primary": [
+        "glutes",
+        "quadriceps"
+      ],
+      "secondary": [
+        "obliques",
+        "calves"
+      ],
+      "cue": "稳住支撑腿，滚球时随球移动躯干，控制幅度。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_balance_pass",
+      "name": "单腿浅蹲接抛球",
+      "group": "篮球热身",
+      "primary": [
+        "glutes",
+        "quadriceps"
+      ],
+      "secondary": [
+        "calves",
+        "obliques"
+      ],
+      "cue": "膝微屈，稳住单腿，接球后再回传。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shred_balance_jump_catch",
+      "name": "单腿浅蹲传球与跳接",
+      "group": "篮球热身",
+      "primary": [
+        "quadriceps",
+        "glutes",
+        "calves"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "cue": "先控制单腿浅蹲，再小幅跳接，落地后稳住再继续。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shooting_balance",
+      "name": "下盘平衡",
+      "group": "投篮基本功",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "calves",
+        "rectus_abdominis"
+      ],
+      "cue": "双脚自然分开，屈髋屈膝，起跳前让重心落在两脚之间。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shooting_u_shape",
+      "name": "肘部内收与 U 型起手",
+      "group": "投篮基本功",
+      "primary": [
+        "anterior_deltoids",
+        "forearms"
+      ],
+      "secondary": [
+        "biceps"
+      ],
+      "cue": "投篮手托在球下，辅助手轻扶球侧，让投篮肘位于球下方。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shooting_release",
+      "name": "高位出手与一体发力",
+      "group": "投篮基本功",
+      "primary": [
+        "anterior_deltoids",
+        "triceps",
+        "forearms"
+      ],
+      "secondary": [
+        "quadriceps",
+        "glutes",
+        "calves"
+      ],
+      "cue": "由脚下发力，经腿、髋、肩肘连贯传到手腕，在高点柔和拨球并保持随挥。",
+      "note": "红色标记用于观察参与区域。"
+    },
+    {
+      "id": "shooting_elbow_correction",
+      "name": "肘外翻纠偏",
+      "group": "投篮基本功",
+      "primary": [
+        "anterior_deltoids",
+        "triceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "cue": "从近筐开始观察肘和球的对线。若肘部明显外张，放慢起手，把肘移回球下。",
+      "note": "红色标记用于观察参与区域。"
+    }
+  ]
+}

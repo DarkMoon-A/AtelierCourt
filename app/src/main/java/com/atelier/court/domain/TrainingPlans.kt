@@ -16,6 +16,7 @@ interface TrainingPlans {
     suspend fun nextRotatingStrengthDay(planId: String): PlanDayEntity?
     suspend fun saveDay(day: PlanDayEntity): PlanDayEntity
     suspend fun archiveDay(dayId: String)
+    suspend fun reorderDays(planId: String, orderedIds: List<String>)
     suspend fun appendExercises(dayId: String, entries: List<PlanDayExerciseEntity>)
     suspend fun editExercise(entry: PlanDayExerciseEntity)
     suspend fun archiveExercise(entryId: String)
@@ -23,6 +24,11 @@ interface TrainingPlans {
 }
 
 internal object PlanRules {
+    fun archiveReplacement(plan: TrainingPlanEntity, available: TrainingPlanEntity?): TrainingPlanEntity? {
+        val replacement = requireNotNull(available) { "至少保留一个可用训练计划。" }
+        return if (plan.isActive) replacement.copy(isActive = true) else null
+    }
+
     fun validate(target: ExerciseTarget) {
         require(target.sets in 1..8) { "目标组数须为 1–8。" }
         val reps = target.minReps != null || target.maxReps != null

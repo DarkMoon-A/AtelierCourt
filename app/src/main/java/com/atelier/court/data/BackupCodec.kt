@@ -22,6 +22,7 @@ internal object BackupCodec {
     }
     private val fields = tableFields.values.flatMap { it.keys }.distinct()
     private val header = listOf("schema_version", "table") + fields
+    private val preAtlasFields = fields - setOf("primaryMuscles", "secondaryMuscles", "unilateral", "corrections")
 
     fun encode(backup: BackupSnapshot, format: BackupFormat): String = when (format) {
         BackupFormat.JSON -> json.encodeToString(serializer, backup)
@@ -60,18 +61,24 @@ internal object BackupCodec {
 
     private fun decodeCsv(text: String): BackupSnapshot {
         val rows = readCsv(text)
-        require(rows.size >= 2 && rows.first().map { it.text } == header) { "CSV 备份表头无效。" }
+        require(rows.size >= 2) { "CSV 备份表头无效。" }
+        val incomingHeader = rows.first().map { it.text }
+        val incomingFields = when (incomingHeader) {
+            header -> fields
+            listOf("schema_version", "table") + preAtlasFields -> preAtlasFields
+            else -> throw IllegalArgumentException("CSV 备份表头无效。")
+        }
         val version = rows[1]
-        require(version.size == header.size && version.drop(1).all { it.isAbsent })
+        require(version.size == incomingHeader.size && version.drop(1).all { it.isAbsent })
         val versionNumber = version.first().text.toInt()
         require(versionNumber == BACKUP_VERSION) { "备份版本不受支持。" }
         val tables = tableFields.mapValues { mutableListOf<JsonObject>() }
         for (cells in rows.drop(2)) {
-            require(cells.size == header.size && cells[0].isAbsent)
+            require(cells.size == incomingHeader.size && cells[0].isAbsent)
             val table = cells[1].text
             val properties = requireNotNull(tableFields[table]) { "未知备份表 $table" }
             val row = buildJsonObject {
-                for ((index, name) in fields.withIndex()) {
+                for ((index, name) in incomingFields.withIndex()) {
                     val kind = properties[name]
                     val value = cells[index + 2]
                     if (kind == null) {

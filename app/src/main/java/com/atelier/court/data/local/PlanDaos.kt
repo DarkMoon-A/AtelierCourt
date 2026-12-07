@@ -13,6 +13,9 @@ interface TrainingPlanDao {
     @Query("SELECT * FROM training_plans WHERE isArchived = 0 ORDER BY isActive DESC, name, id")
     fun observeActiveCatalog(): Flow<List<TrainingPlanEntity>>
 
+    @Query("SELECT * FROM training_plans WHERE isArchived = 0 AND id != :id ORDER BY name, id LIMIT 1")
+    suspend fun nextAvailable(id: String): TrainingPlanEntity?
+
     @Query("SELECT * FROM training_plans WHERE id = :id")
     suspend fun findById(id: String): TrainingPlanEntity?
 
@@ -44,6 +47,17 @@ interface PlanDayDao {
 interface PlanDayExerciseDao {
     @Query("SELECT * FROM plan_day_exercises WHERE id = :id")
     suspend fun findById(id: String): PlanDayExerciseEntity?
+
+    @Query("""
+        SELECT entry.* FROM plan_day_exercises AS entry
+        JOIN plan_days AS day ON day.id = entry.planDayId
+        JOIN training_plans AS plan ON plan.id = day.planId
+        WHERE entry.exerciseId = :exerciseId AND entry.isArchived = 0
+          AND day.isArchived = 0 AND plan.isArchived = 0
+          AND (entry.safetyNote IS NOT NULL OR entry.alternativeExerciseId IS NOT NULL)
+        ORDER BY plan.isActive DESC, entry.id
+    """)
+    fun observeGuidance(exerciseId: String): Flow<List<PlanDayExerciseEntity>>
 
     @Query("""
         SELECT entry.* FROM plan_day_exercises AS entry

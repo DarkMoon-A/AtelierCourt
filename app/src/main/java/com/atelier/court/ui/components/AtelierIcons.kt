@@ -117,6 +117,50 @@ object AtelierIcons {
         lineTo(6f, 18f)
     }
 
+    val Star = icon("Star", draw = { star() })
+    val StarFilled = icon("StarFilled", filled = true, draw = { star() })
+    val Calendar = icon("Calendar") {
+        moveTo(4f, 6f)
+        lineTo(20f, 6f)
+        lineTo(20f, 20f)
+        lineTo(4f, 20f)
+        close()
+        moveTo(4f, 10f)
+        lineTo(20f, 10f)
+        moveTo(8f, 4f)
+        lineTo(8f, 7f)
+        moveTo(16f, 4f)
+        lineTo(16f, 7f)
+    }
+    val Gallery = icon("Gallery") {
+        moveTo(3f, 8f)
+        lineTo(12f, 4f)
+        lineTo(21f, 8f)
+        close()
+        moveTo(6f, 11f)
+        lineTo(6f, 17f)
+        moveTo(12f, 11f)
+        lineTo(12f, 17f)
+        moveTo(18f, 11f)
+        lineTo(18f, 17f)
+        moveTo(3f, 20f)
+        lineTo(21f, 20f)
+    }
+
+    private fun PathBuilder.star() {
+        moveTo(12f, 3f)
+        lineTo(14.7f, 8.9f)
+        lineTo(21f, 9.6f)
+        lineTo(16.4f, 14f)
+        lineTo(17.6f, 20.4f)
+        lineTo(12f, 17.2f)
+        lineTo(6.4f, 20.4f)
+        lineTo(7.6f, 14f)
+        lineTo(3f, 9.6f)
+        lineTo(9.3f, 8.9f)
+        close()
+    }
+
     private fun PathBuilder.speaker() {
         moveTo(3f, 9f)
         lineTo(7f, 9f)
@@ -127,9 +171,10 @@ object AtelierIcons {
         close()
     }
 
-    private fun icon(name: String, draw: PathBuilder.() -> Unit): ImageVector =
+    private fun icon(name: String, filled: Boolean = false, draw: PathBuilder.() -> Unit): ImageVector =
         ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
             path(
+                fill = if (filled) SolidColor(InkPrimary) else null,
                 stroke = SolidColor(InkPrimary),
                 strokeLineWidth = 1.5f,
                 strokeLineCap = StrokeCap.Round,

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
@@ -23,6 +22,9 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.atelier.court.ui.components.atlas.AtlasStageMode
+import com.atelier.court.ui.components.atlas.MuscleAtlasAssetCatalog
+import com.atelier.court.ui.components.atlas.MuscleAtlasStage
 import com.atelier.court.ui.theme.AtelierTheme
 import com.atelier.court.ui.components.MuscleRegion as Region
 
@@ -38,15 +40,8 @@ fun AnatomicalMuscleMap(
     val colors = AtelierTheme.colors
     val full = variant == MuscleMapVariant.FULL
     Column(modifier.semantics { contentDescription = description }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (full) 12.dp else 6.dp, Alignment.CenterHorizontally)) {
-            for (view in AnatomicalView.entries) {
-                val panel = if (full) Modifier.weight(1f) else Modifier.size(width = 55.dp, height = 112.dp)
-                Column(panel, horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (full) SectionEyebrow(view.name)
-                    Figure(view, highlights, Modifier.fillMaxWidth().aspectRatio(if (full) 0.66f else 0.5f))
-                }
-            }
-        }
+        MuscleAtlasStage(highlights, MuscleAtlasAssetCatalog.resolvePreferredView(highlights),
+            if (full) AtlasStageMode.FULL else AtlasStageMode.COMPACT)
         if (full) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally)) {
                 Legend("主目标", colors.orange)
@@ -65,7 +60,7 @@ private fun Legend(label: String, color: Color) {
 }
 
 @Composable
-private fun Figure(view: AnatomicalView, highlights: MuscleHighlightSpec, modifier: Modifier) {
+internal fun AtlasVectorFigure(view: AnatomicalView, highlights: MuscleHighlightSpec, modifier: Modifier) {
     val colors = AtelierTheme.colors
     val silhouette = remember { PathParser().parsePathString(Silhouette).toPath() }
     val regions = remember(view) {

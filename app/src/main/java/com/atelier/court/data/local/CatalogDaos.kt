@@ -28,6 +28,12 @@ interface ExerciseMediaDao {
     @Query("SELECT * FROM exercise_media WHERE exerciseId = :exerciseId ORDER BY type, id")
     fun observeForExercise(exerciseId: String): Flow<List<ExerciseMediaEntity>>
 
+    @Query("SELECT * FROM exercise_media WHERE exerciseId = :exerciseId ORDER BY type, id")
+    suspend fun listForExercise(exerciseId: String): List<ExerciseMediaEntity>
+
+    @Query("SELECT * FROM exercise_media WHERE exerciseId IS NULL AND videoId IS NOT NULL ORDER BY id")
+    fun observeYouTubeReferences(): Flow<List<ExerciseMediaEntity>>
+
     @Query("SELECT * FROM exercise_media WHERE topic = :topic ORDER BY type, id")
     fun observeForTopic(topic: MediaTopic): Flow<List<ExerciseMediaEntity>>
 

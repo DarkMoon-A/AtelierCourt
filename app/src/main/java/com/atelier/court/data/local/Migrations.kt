@@ -17,3 +17,12 @@ internal val migrate3To4 = object : Migration(3, 4) {
         db.execSQL("CREATE UNIQUE INDEX index_reward_redemptions_requestId ON reward_redemptions(requestId)")
     }
 }
+
+internal val migrate4To5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE exercises ADD COLUMN primaryMuscles TEXT NOT NULL DEFAULT '[]'")
+        db.execSQL("ALTER TABLE exercises ADD COLUMN secondaryMuscles TEXT NOT NULL DEFAULT '[]'")
+        db.execSQL("ALTER TABLE exercises ADD COLUMN unilateral INTEGER")
+        db.execSQL("ALTER TABLE exercises ADD COLUMN corrections TEXT NOT NULL DEFAULT ''")
+    }
+}

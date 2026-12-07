@@ -42,8 +42,10 @@ internal class RoomTrainingPlans @Inject constructor(
     }
 
     override suspend fun archive(planId: String) = write {
-        plan(planId)
+        val current = plan(planId)
+        val replacement = PlanRules.archiveReplacement(current, db.trainingPlans().nextAvailable(planId))
         db.trainingPlans().archive(planId)
+        replacement?.let { db.trainingPlans().upsert(it) }
         Unit
     }
 
@@ -99,6 +101,15 @@ internal class RoomTrainingPlans @Inject constructor(
         Unit
     }
 
+    override suspend fun reorderDays(planId: String, orderedIds: List<String>) = write {
+        require(plan(planId).schedule == PlanSchedule.ROTATING)
+        val days = db.planDays().listForPlan(planId).associateBy { it.id }
+        require(orderedIds.size == days.size && orderedIds.toSet() == days.keys) { "训练日已变更，请重试排序。" }
+        db.planDays().upsertAll(orderedIds.mapIndexed { index, id ->
+            days.getValue(id).copy(position = index + 1)
+        })
+    }
+
     override suspend fun appendExercises(dayId: String, entries: List<PlanDayExerciseEntity>) = write {
         day(dayId)
         val offset = db.planDayExercises().listForDay(dayId).maxOfOrNull { it.position } ?: 0
@@ -113,7 +124,7 @@ internal class RoomTrainingPlans @Inject constructor(
     override suspend fun editExercise(entry: PlanDayExerciseEntity) = write {
         val previous = activeEntry(entry.id)
         require(entry.planDayId == previous.planDayId && entry.exerciseId == previous.exerciseId)
-        validate(entry)
+        validate(entry, previous.alternativeExerciseId)
         db.planDayExercises().upsert(entry.copy(position = previous.position, isArchived = false,
             volumeBaselineSets = previous.volumeBaselineSets?.takeIf { previous.target.sets == entry.target.sets }))
     }
@@ -138,11 +149,14 @@ internal class RoomTrainingPlans @Inject constructor(
         })
     }
 
-    private suspend fun validate(entry: PlanDayExerciseEntity) {
+    private suspend fun validate(entry: PlanDayExerciseEntity, retainedAlternative: String? = null) {
         PlanRules.validate(entry.target)
-        require(db.exercises().findById(entry.exerciseId)?.isArchived == false)
+        require(db.exercises().findById(entry.exerciseId)?.isArchived == false) { "动作已归档，请重新选择。" }
         require((entry.alternativeExerciseId == null) == (entry.alternativeTarget == null))
-        entry.alternativeExerciseId?.let { require(it != entry.exerciseId && db.exercises().findById(it)?.isArchived == false) }
+        entry.alternativeExerciseId?.let {
+            val alternate = db.exercises().findById(it)
+            require(it != entry.exerciseId && alternate != null && (!alternate.isArchived || it == retainedAlternative))
+        }
         entry.alternativeTarget?.let(PlanRules::validate)
     }
 

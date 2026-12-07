@@ -15,7 +15,7 @@ import androidx.room.TypeConverters
         MedalEntity::class, MedalUnlockEntity::class, SparkLedgerEntity::class,
         RewardItemEntity::class, RewardRedemptionEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 @TypeConverters(RoomConverters::class)

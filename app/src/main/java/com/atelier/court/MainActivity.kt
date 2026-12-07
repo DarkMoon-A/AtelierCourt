@@ -7,8 +7,8 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.atelier.court.ui.gallery.Phase3GalleryScreen
+import com.atelier.court.ui.Phase4App
+import com.atelier.court.ui.Phase4ViewModel
 import com.atelier.court.ui.launch.LaunchViewModel
 import com.atelier.court.ui.theme.AtelierCourtTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -23,9 +23,10 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.light(canvas, canvas),
         )
         val viewModel = ViewModelProvider(this)[LaunchViewModel::class.java]
+        val phase4 = ViewModelProvider(this)[Phase4ViewModel::class.java]
         setContent {
             AtelierCourtTheme {
-                Phase3GalleryScreen(viewModel.state.collectAsStateWithLifecycle().value, viewModel::prepare)
+                Phase4App(viewModel, phase4)
             }
         }
     }

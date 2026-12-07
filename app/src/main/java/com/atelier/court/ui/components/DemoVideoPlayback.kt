@@ -49,6 +49,7 @@ import com.atelier.court.data.local.DemoPhaseSegment
 import com.atelier.court.data.local.VideoChapter
 import com.atelier.court.domain.VideoPhaseParser
 import com.atelier.court.ui.theme.AtelierTheme
+import java.math.BigDecimal
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
@@ -57,12 +58,22 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
 import kotlinx.coroutines.delay
 
 @Composable
-internal fun YouTubeChapterDemo(videoId: String?, chapters: List<VideoChapter>) {
+internal fun YouTubeChapterDemo(
+    videoId: String?, chapters: List<VideoChapter>, phases: List<DemoPhaseSegment>,
+    initialChapter: Int?, title: String,
+) {
+    val markers = remember(chapters, phases) {
+        val timedPhases = runCatching { VideoPhaseParser().phases(phases) }.getOrNull().orEmpty()
+            .mapNotNull { entry ->
+                entry.video?.let { YouTubeMarker(entry.phase.phase.label, it.startMs, it.endMs, entry.phase.cue) }
+            }
+        timedPhases.ifEmpty { chapters.map { YouTubeMarker(it.title, it.startSeconds * 1_000L, it.endSeconds?.times(1_000L)) } }
+    }
     var loaded by remember(videoId) { mutableStateOf(false) }
     var failure by remember(videoId) { mutableStateOf(false) }
-    var selected by rememberSaveable(videoId) { mutableStateOf<Int?>(null) }
+    var selected by rememberSaveable(videoId, initialChapter, markers) { mutableStateOf(initialChapter) }
     var request by remember(videoId) { mutableIntStateOf(0) }
-    val chapter = selected?.let(chapters::getOrNull)
+    val chapter = selected?.let(markers::getOrNull)
     val owner = LocalLifecycleOwner.current
     DemoViewport {
         if (loaded && videoId != null && !failure) {
@@ -81,9 +92,8 @@ internal fun YouTubeChapterDemo(videoId: String?, chapters: List<VideoChapter>) 
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Icon(AtelierIcons.Play, null, tint = AtelierTheme.colors.ochre)
-                SectionEyebrow("JR. NBA · SHOOTING")
                 Text(
-                    if (failure) stringResource(R.string.gallery_youtube_error) else "投篮基本功 · 分段教学",
+                    if (failure) stringResource(R.string.gallery_youtube_error) else title,
                     style = AtelierTheme.typography.body, textAlign = TextAlign.Center,
                 )
                 AtelierPrimaryButton(
@@ -97,12 +107,13 @@ internal fun YouTubeChapterDemo(videoId: String?, chapters: List<VideoChapter>) 
             }
         }
     }
-    chapters.forEachIndexed { index, entry ->
-        DemoChoice("${entry.startSeconds}s · ${entry.title}", index == selected, {
+    markers.forEachIndexed { index, entry ->
+        DemoChoice("${BigDecimal.valueOf(entry.startMs, 3).stripTrailingZeros().toPlainString()}s · ${entry.title}", index == selected, {
             selected = index
             if (loaded) request++
         }, Modifier.fillMaxWidth())
     }
+    chapter?.cue?.takeIf(String::isNotBlank)?.let { Text(it, style = AtelierTheme.typography.body) }
     if (loaded && chapter != null) {
         TextButton({
             selected = null
@@ -111,8 +122,12 @@ internal fun YouTubeChapterDemo(videoId: String?, chapters: List<VideoChapter>) 
     }
 }
 
+private data class YouTubeMarker(val title: String, val startMs: Long, val endMs: Long?, val cue: String = "") {
+    val startSeconds: Float get() = startMs / 1_000f
+}
+
 @Composable
-private fun YouTubeViewport(videoId: String, chapter: VideoChapter?, request: Int, onFailure: () -> Unit) {
+private fun YouTubeViewport(videoId: String, chapter: YouTubeMarker?, request: Int, onFailure: () -> Unit) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val lifecycle by owner.lifecycle.currentStateAsState()
@@ -142,16 +157,16 @@ private fun YouTubeViewport(videoId: String, chapter: VideoChapter?, request: In
         val listener = object : AbstractYouTubePlayerListener() {
             override fun onReady(youTubePlayer: YouTubePlayer) {
                 if (!disposed) {
-                    youTubePlayer.cueVideo(videoId, (currentChapter?.startSeconds ?: 0).toFloat())
+                    youTubePlayer.cueVideo(videoId, currentChapter?.startSeconds ?: 0f)
                     player = youTubePlayer
                 }
             }
 
             override fun onCurrentSecond(youTubePlayer: YouTubePlayer, second: Float) {
                 val segment = currentChapter ?: return
-                val end = segment.endSeconds ?: return
-                if (!disposed && end > segment.startSeconds && second >= end) {
-                    youTubePlayer.seekTo(segment.startSeconds.toFloat())
+                val end = segment.endMs ?: return
+                if (!disposed && end > segment.startMs && second >= end / 1_000f) {
+                    youTubePlayer.seekTo(segment.startSeconds)
                 }
             }
 
@@ -160,7 +175,7 @@ private fun YouTubeViewport(videoId: String, chapter: VideoChapter?, request: In
                 if (!disposed && state == PlayerConstants.PlayerState.ENDED &&
                     owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
                 ) {
-                    youTubePlayer.loadVideo(videoId, segment.startSeconds.toFloat())
+                    youTubePlayer.loadVideo(videoId, segment.startSeconds)
                 }
             }
 
@@ -188,7 +203,7 @@ private fun YouTubeViewport(videoId: String, chapter: VideoChapter?, request: In
     LaunchedEffect(player, request, lifecycle) {
         val readyPlayer = player
         if (readyPlayer != null && request != handledRequest && lifecycle.isAtLeast(Lifecycle.State.RESUMED)) {
-            readyPlayer.loadVideo(videoId, (currentChapter?.startSeconds ?: 0).toFloat())
+            readyPlayer.loadVideo(videoId, currentChapter?.startSeconds ?: 0f)
             handledRequest = request
         }
     }
@@ -301,6 +316,9 @@ internal fun LocalVideoDemo(
                 else -> "从 ${slice.startMs} ms 播放至片尾"
             }, color = colors.secondaryInk, style = AtelierTheme.typography.label,
         )
+        segments.firstOrNull { it.phase.phase == locked }?.phase?.cue?.takeIf(String::isNotBlank)?.let {
+            Text(it, style = AtelierTheme.typography.body, color = colors.secondaryInk)
+        }
     } else if (parsed.isFailure) {
         Text("阶段时间点无效，可播放全片。", color = colors.secondaryInk, style = AtelierTheme.typography.label)
     } else {

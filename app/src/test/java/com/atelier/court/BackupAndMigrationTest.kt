@@ -64,6 +64,62 @@ class BackupAndMigrationTest {
         }
     }
 
+    @Test fun oldExerciseBackupsUseAtlasDefaultsAndNewFieldsRoundTrip() {
+        val seed = StrengthSeeds.exercises.first()
+        val original = backup().copy(
+            exercises = listOf(seed), exerciseMedia = emptyList(), setLogs = emptyList(),
+            planDayExercises = emptyList(), swapRules = emptyList(),
+        )
+        val preAtlasJson = BackupCodec.encode(original, BackupFormat.JSON)
+            .replace(",\"primaryMuscles\":[],\"secondaryMuscles\":[],\"unilateral\":null,\"corrections\":\"\"", "")
+        assertEquals(original, BackupCodec.decode(preAtlasJson, BackupFormat.JSON))
+        val columns = setOf("primaryMuscles", "secondaryMuscles", "unilateral", "corrections")
+        val csv = BackupCodec.encode(original, BackupFormat.CSV)
+        val header = csv.lineSequence().first().split(',')
+        val preAtlasCsv = csv.lineSequence().filter { it.isNotEmpty() }.joinToString("\n") { line ->
+            // Split outside quoted cells, including JSON and CSV field escapes.
+            line.split(Regex(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)"))
+                .filterIndexed { index, _ -> header[index] !in columns }.joinToString(",")
+        }
+        assertEquals(original, BackupCodec.decode(preAtlasCsv, BackupFormat.CSV))
+        val updated = original.copy(exercises = listOf(seed.copy(primaryMuscles = listOf("glutes"),
+            secondaryMuscles = listOf("quadriceps"), unilateral = true, corrections = "稳住骨盆。")))
+        for (format in BackupFormat.entries) {
+            assertEquals(updated, BackupCodec.decode(BackupCodec.encode(updated, format), format))
+        }
+    }
+
+    @Test fun atlasMigrationPreservesExistingExerciseRowsAndTheirLinks() {
+        DriverManager.getConnection("jdbc:sqlite::memory:").use { connection ->
+            connection.createStatement().use { sql ->
+                sql.execute("PRAGMA foreign_keys = ON")
+                sql.execute("CREATE TABLE exercises (id TEXT PRIMARY KEY, name TEXT NOT NULL, isFavorite INTEGER NOT NULL)")
+                sql.execute("CREATE TABLE plan_day_exercises (exerciseId TEXT REFERENCES exercises(id))")
+                sql.execute("INSERT INTO exercises VALUES ('row', '划船', 1)")
+                sql.execute("INSERT INTO plan_day_exercises VALUES ('row')")
+                val database = Proxy.newProxyInstance(SupportSQLiteDatabase::class.java.classLoader,
+                    arrayOf(SupportSQLiteDatabase::class.java)) { _, method, args ->
+                    check(method.name == "execSQL")
+                    sql.execute(args!![0] as String)
+                    null
+                } as SupportSQLiteDatabase
+                migrate4To5.migrate(database)
+                sql.executeQuery("""
+                    SELECT name, isFavorite, primaryMuscles, secondaryMuscles, unilateral, corrections
+                    FROM exercises JOIN plan_day_exercises ON exerciseId = id
+                """).use { rows ->
+                    assertTrue(rows.next())
+                    assertEquals("划船", rows.getString(1))
+                    assertEquals(1, rows.getInt(2))
+                    assertEquals("[]", rows.getString(3))
+                    assertEquals("[]", rows.getString(4))
+                    assertNull(rows.getObject(5))
+                    assertEquals("", rows.getString(6))
+                }
+            }
+        }
+    }
+
     @Test fun sqliteMigrationKeepsDraftsCompletedSessionsLegacyRirAndReceiptNumber() {
         DriverManager.getConnection("jdbc:sqlite::memory:").use { connection ->
             connection.createStatement().use { sql ->

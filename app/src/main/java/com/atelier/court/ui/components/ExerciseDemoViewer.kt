@@ -81,17 +81,25 @@ fun ExerciseDemoViewer(
     modelPath: String? = null,
     modelViewer: Model3DViewer? = null,
     onSelectModel: (() -> Unit)? = null,
+    availableModes: List<DemoMode> = DemoMode.entries,
+    youtubePhases: List<DemoPhaseSegment> = emptyList(),
+    initialYouTubeChapter: Int? = null,
+    youtubeTitle: String = "投篮基本功 · 分段教学",
 ) {
     var mode by rememberSaveable { mutableStateOf(DemoMode.TEMPO) }
+    val activeMode = mode.takeIf { it in availableModes } ?: DemoMode.TEMPO
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            DemoMode.entries.forEach {
-                DemoChoice(it.label, mode == it, { mode = it }, Modifier.weight(1f))
+        if (availableModes.size > 1) {
+            Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                availableModes.forEach {
+                    val label = if (it == DemoMode.YOUTUBE && youtubeTitle != "投篮基本功 · 分段教学") "YouTube" else it.label
+                    DemoChoice(label, activeMode == it, { mode = it }, Modifier.weight(1f))
+                }
             }
         }
-        when (mode) {
+        when (activeMode) {
             DemoMode.TEMPO -> TempoDemo(remember(phases) { demoTempoFrom(phases) })
-            DemoMode.YOUTUBE -> YouTubeChapterDemo(youtubeId, youtubeChapters)
+            DemoMode.YOUTUBE -> YouTubeChapterDemo(youtubeId, youtubeChapters, youtubePhases, initialYouTubeChapter, youtubeTitle)
             DemoMode.LOCAL_VIDEO -> LocalVideoDemo(localVideo, localPhases, onSelectLocalVideo)
             DemoMode.MODEL_3D -> ModelPreview(modelPath, modelViewer, onSelectModel) { mode = DemoMode.TEMPO }
         }

@@ -24,7 +24,7 @@ enum class MediaTopic {
 
 enum class PlanSchedule { WEEKDAYS, ROTATING }
 
-enum class PlanDayKind { STRENGTH, ACTIVE_RECOVERY, FLEXIBLE }
+enum class PlanDayKind { STRENGTH, ACTIVE_RECOVERY, FLEXIBLE, BASKETBALL }
 
 enum class WorkoutStatus { IN_PROGRESS, COMPLETED, ABANDONED }
 

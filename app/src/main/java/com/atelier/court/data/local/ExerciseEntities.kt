@@ -29,6 +29,10 @@ data class ExerciseEntity(
     @ColumnInfo(defaultValue = "0") val isCustom: Boolean = false,
     @ColumnInfo(defaultValue = "0") val isArchived: Boolean = false,
     val externalCatalogId: String? = null,
+    @ColumnInfo(defaultValue = "'[]'") val primaryMuscles: List<String> = emptyList(),
+    @ColumnInfo(defaultValue = "'[]'") val secondaryMuscles: List<String> = emptyList(),
+    val unilateral: Boolean? = null,
+    @ColumnInfo(defaultValue = "''") val corrections: String = "",
 )
 
 @Entity(

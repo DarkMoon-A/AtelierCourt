@@ -3,6 +3,7 @@ package com.atelier.court.di
 import android.content.Context
 import androidx.room.Room
 import com.atelier.court.data.TrainingRepository
+import com.atelier.court.data.RoomExerciseCatalog
 import com.atelier.court.data.RoomEquipmentSwaps
 import com.atelier.court.data.RoomHonors
 import com.atelier.court.data.RoomTrainingBackup
@@ -11,8 +12,10 @@ import com.atelier.court.data.RoomTrainingProgression
 import com.atelier.court.data.RoomWorkoutSessions
 import com.atelier.court.data.local.AtelierCourtDatabase
 import com.atelier.court.data.local.migrate3To4
+import com.atelier.court.data.local.migrate4To5
 import com.atelier.court.domain.TrainingCatalog
 import com.atelier.court.domain.EquipmentSwaps
+import com.atelier.court.domain.ExerciseCatalog
 import com.atelier.court.domain.HonorsRepository
 import com.atelier.court.domain.TrainingBackup
 import com.atelier.court.domain.TrainingPlans
@@ -37,7 +40,7 @@ internal object DatabaseModule {
         Room.databaseBuilder(context, AtelierCourtDatabase::class.java, "atelier_court.db")
             .setQueryExecutor(Dispatchers.IO.asExecutor())
             .setTransactionExecutor(Dispatchers.IO.asExecutor())
-            .addMigrations(migrate3To4)
+            .addMigrations(migrate3To4, migrate4To5)
             .build()
 }
 
@@ -48,6 +51,7 @@ internal interface RepositoryModule {
     fun bindTrainingCatalog(repository: TrainingRepository): TrainingCatalog
 
     @Binds fun bindTrainingPlans(repository: RoomTrainingPlans): TrainingPlans
+    @Binds fun bindExerciseCatalog(repository: RoomExerciseCatalog): ExerciseCatalog
     @Binds fun bindWorkoutSessions(repository: RoomWorkoutSessions): WorkoutSessions
     @Binds fun bindEquipmentSwaps(repository: RoomEquipmentSwaps): EquipmentSwaps
     @Binds fun bindTrainingProgression(repository: RoomTrainingProgression): TrainingProgression
