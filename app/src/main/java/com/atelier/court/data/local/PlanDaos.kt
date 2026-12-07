@@ -51,11 +51,11 @@ interface PlanDayExerciseDao {
     @Query("""
         SELECT entry.* FROM plan_day_exercises AS entry
         JOIN plan_days AS day ON day.id = entry.planDayId
-        JOIN training_plans AS plan ON plan.id = day.planId
+        JOIN training_plans AS tp ON tp.id = day.planId
         WHERE entry.exerciseId = :exerciseId AND entry.isArchived = 0
-          AND day.isArchived = 0 AND plan.isArchived = 0
+          AND day.isArchived = 0 AND tp.isArchived = 0
           AND (entry.safetyNote IS NOT NULL OR entry.alternativeExerciseId IS NOT NULL)
-        ORDER BY plan.isActive DESC, entry.id
+        ORDER BY tp.isActive DESC, entry.id
     """)
     fun observeGuidance(exerciseId: String): Flow<List<PlanDayExerciseEntity>>
 
