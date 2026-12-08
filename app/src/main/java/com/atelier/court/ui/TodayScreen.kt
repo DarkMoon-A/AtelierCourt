@@ -170,7 +170,7 @@ internal fun TodayScreen(
                             Checkbox(entry.id in alternatives, {
                                 alternatives = if (it) alternatives + entry.id else alternatives - entry.id
                             })
-                            Text("以$alternate替代$primary")
+                            Text("以${alternate}替代${primary}")
                         }
                     }
                 }
