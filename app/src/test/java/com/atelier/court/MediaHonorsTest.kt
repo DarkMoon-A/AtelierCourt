@@ -46,7 +46,7 @@ class MediaHonorsTest {
                 workout("push", monday.plusDays(2), "day_c"), workout("draft", status = WorkoutStatus.IN_PROGRESS))
         val sets = listOf("x", "y", "z").flatMap { exercise ->
             listOf(set("session_1", exerciseId = exercise), set("pull", exerciseId = exercise, weight = 45.0))
-        } + set("push", exerciseId = "swap_exercise").copy(swapRuleId = "swap_bench")
+        } + set("leg", exerciseId = "x") + set("push", exerciseId = "swap_exercise").copy(swapRuleId = "swap_bench")
         val protein = (0..4).map { offset -> ProteinDailyLogEntity(monday.plusDays(offset.toLong()),
             listOf(LoggedProteinMeal(ProteinSlot.BREAKFAST, 110.0)), 110, 125) }
         val warmups = (1..5).map { BasketballWarmupLogEntity("warmup_$it", monday, WarmupLevel.LEVEL_1, 1, 2) }
@@ -64,13 +64,17 @@ class MediaHonorsTest {
 
     @Test fun allTwelveSeedMedalsAwardAndAlreadyUnlockedDoNotRepeat() {
         val evaluator = MedalEvaluatorUseCase()
-        val medals = ProgressSeeds.medals
+        val medals = ProgressSeeds.medals.filter { it.id in setOf(
+            "first_stamp", "breakthrough", "weekly_rhythm", "protein_streak", "court_ready", "adaptation",
+            "cornerstone", "two_courts", "reflection", "ten_sessions", "architect", "fifty_sessions",
+        ) }
         val evidence = history()
         val awards = evaluator(medals, emptySet(), evidence, trainingDate)
         assertEquals(medals.map { it.id }, awards.map { it.medal.id })
         assertEquals("pull", awards.single { it.medal.id == "breakthrough" }.qualifyingRecordId)
         assertTrue(evaluator(medals, medals.mapTo(mutableSetOf()) { it.id }, evidence, trainingDate).isEmpty())
         val gapped = evidence.copy(protein = evidence.protein.filterIndexed { index, _ -> index != 2 },
+            sets = evidence.sets.filterNot { it.sessionId == "leg" },
             monthly = evidence.monthly.drop(1), strengthDays = setOf("day_a", "day_b", "day_c", "missing"))
         val qualified = evaluator(medals, emptySet(), gapped, trainingDate).map { it.medal.id }
         assertFalse(qualified.contains("protein_streak"))

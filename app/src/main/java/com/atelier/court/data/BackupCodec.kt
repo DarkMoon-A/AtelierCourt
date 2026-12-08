@@ -22,7 +22,8 @@ internal object BackupCodec {
     }
     private val fields = tableFields.values.flatMap { it.keys }.distinct()
     private val header = listOf("schema_version", "table") + fields
-    private val preAtlasFields = fields - setOf("primaryMuscles", "secondaryMuscles", "unilateral", "corrections")
+    private val prePhase5Fields = fields - setOf("scoopPowderGrams", "scoopProteinGrams", "pendingPresentation")
+    private val preAtlasFields = prePhase5Fields - setOf("primaryMuscles", "secondaryMuscles", "unilateral", "corrections")
 
     fun encode(backup: BackupSnapshot, format: BackupFormat): String = when (format) {
         BackupFormat.JSON -> json.encodeToString(serializer, backup)
@@ -65,6 +66,7 @@ internal object BackupCodec {
         val incomingHeader = rows.first().map { it.text }
         val incomingFields = when (incomingHeader) {
             header -> fields
+            listOf("schema_version", "table") + prePhase5Fields -> prePhase5Fields
             listOf("schema_version", "table") + preAtlasFields -> preAtlasFields
             else -> throw IllegalArgumentException("CSV 备份表头无效。")
         }

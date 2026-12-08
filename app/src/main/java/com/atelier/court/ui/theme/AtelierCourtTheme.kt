@@ -11,6 +11,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
+import com.atelier.court.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,17 +43,29 @@ class AtelierColors internal constructor() {
     val sage = SemanticSage
     val ochre = SemanticOchre
     val slate = PhaseSlateBlue
+    val arena = Color(0xFF0B0C0F)
 }
 
 private val tabular = TextStyle(fontFamily = FontFamily.SansSerif, fontFeatureSettings = "tnum")
 
+private val barlow = FontFamily(
+    Font(R.font.barlow_condensed_semibold, FontWeight.SemiBold),
+    Font(R.font.barlow_condensed_bold, FontWeight.Bold),
+    Font(R.font.barlow_condensed_black, FontWeight.Black),
+)
+private val editorial = FontFamily(
+    Font(R.font.fz_xiaobiaosong, FontWeight.Normal),
+    Font(R.font.fz_cuheisong, FontWeight.Bold),
+)
+
 class AtelierTypography internal constructor() {
-    val display = tabular.copy(fontSize = 38.sp, lineHeight = 43.sp, fontWeight = FontWeight.Bold, letterSpacing = (-1).sp)
+    val display = tabular.copy(fontFamily = barlow, fontSize = 38.sp, lineHeight = 43.sp, fontWeight = FontWeight.Black, letterSpacing = (-1).sp)
     val heading = tabular.copy(fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.SemiBold)
+    val editorialHeading = heading.copy(fontFamily = editorial, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp)
     val body = tabular.copy(fontSize = 14.sp, lineHeight = 21.sp)
     val label = tabular.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
-    val eyebrow = tabular.copy(fontSize = 10.sp, lineHeight = 15.sp, letterSpacing = 1.4.sp)
-    val number = tabular.copy(fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Medium)
+    val eyebrow = tabular.copy(fontFamily = barlow, fontWeight = FontWeight.SemiBold, fontSize = 10.sp, lineHeight = 15.sp, letterSpacing = 1.4.sp)
+    val number = tabular.copy(fontFamily = barlow, fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold)
     val timer = number.copy(fontSize = 42.sp, lineHeight = 46.sp)
 }
 

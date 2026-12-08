@@ -49,7 +49,7 @@ class MuscleAtlasCatalogTest {
     @Test fun parsesAllSeedIdsAndSupportsExplicitEditsAndLegacyLabels() {
         val mapped = Atlas.parse(assets.resolve(Atlas.mappingPath).readText(Charsets.UTF_8))
         val seeds = StrengthSeeds.exercises + CourtSeeds.warmup + CourtSeeds.shooting
-        assertEquals(90, mapped.size)
+        assertEquals(seeds.size, mapped.size)
         assertEquals(seeds.map { it.id }.toSet(), mapped.keys)
         assertEquals(setOf(QUADRICEPS, GLUTES), mapped.getValue("leg_press").primary)
         val seed = seeds.first { it.id == "leg_press" }

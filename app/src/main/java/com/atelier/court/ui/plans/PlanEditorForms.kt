@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.atelier.court.data.local.*
+import com.atelier.court.domain.WorkoutExecution
 import com.atelier.court.ui.*
 import com.atelier.court.ui.components.*
 import com.atelier.court.ui.exercises.ExerciseFilter
@@ -72,14 +73,16 @@ internal fun TargetEditorSheet(
     onArchive: () -> Unit,
 ) {
     val original = entry.target
+    val display = WorkoutExecution.effectiveTarget(entry.exerciseId, original)
     var sets by rememberSaveable(entry.id) { mutableIntStateOf(original.sets) }
     var timed by rememberSaveable(entry.id) { mutableStateOf(original.minHoldSeconds != null) }
     var minReps by rememberSaveable(entry.id) { mutableIntStateOf(original.minReps ?: 8) }
     var maxReps by rememberSaveable(entry.id) { mutableIntStateOf(original.maxReps ?: 12) }
     var minHold by rememberSaveable(entry.id) { mutableIntStateOf(original.minHoldSeconds ?: 20) }
     var maxHold by rememberSaveable(entry.id) { mutableIntStateOf(original.maxHoldSeconds ?: 30) }
-    var restMin by rememberSaveable(entry.id) { mutableIntStateOf(original.restMinSeconds) }
-    var restMax by rememberSaveable(entry.id) { mutableIntStateOf(original.restMaxSeconds) }
+    var restMin by rememberSaveable(entry.id) { mutableIntStateOf(display.restMinSeconds) }
+    var restMax by rememberSaveable(entry.id) { mutableIntStateOf(display.restMaxSeconds) }
+    var defaultRest by rememberSaveable(entry.id) { mutableStateOf(WorkoutExecution.prefersDefaultRest(entry.exerciseId, original)) }
     var rirMin by rememberSaveable(entry.id) { mutableIntStateOf(original.rirMin) }
     var rirMax by rememberSaveable(entry.id) { mutableIntStateOf(original.rirMax) }
     var unilateral by rememberSaveable(entry.id) { mutableStateOf(original.unilateral) }
@@ -98,7 +101,10 @@ internal fun TargetEditorSheet(
             } else {
                 TargetRange("次数", "次", minReps, maxReps, 1..99, 1) { lo, hi -> minReps = lo; maxReps = hi }
             }
-            TargetRange("组间休息", "秒", restMin, restMax, 0..600, 5) { lo, hi -> restMin = lo; restMax = hi }
+            ToggleRow("使用默认休息（${WorkoutExecution.defaultRest(entry.exerciseId)} 秒）", defaultRest) { defaultRest = it }
+            if (!defaultRest) {
+                TargetRange("组间休息", "秒", restMin, restMax, 0..600, 5) { lo, hi -> restMin = lo; restMax = hi }
+            }
             TargetRange("目标 RIR", "RIR", rirMin, rirMax, 0..10, 1) { lo, hi -> rirMin = lo; rirMax = hi }
             ToggleRow("单侧执行", unilateral) { unilateral = it }
             ToggleRow("月度基准追踪", benchmark) { benchmark = it }
@@ -108,8 +114,10 @@ internal fun TargetEditorSheet(
                 onSave(entry.copy(
                     target = original.copy(sets = sets, minReps = minReps.takeUnless { timed },
                         maxReps = maxReps.takeUnless { timed }, minHoldSeconds = minHold.takeIf { timed },
-                        maxHoldSeconds = maxHold.takeIf { timed }, restMinSeconds = restMin, restMaxSeconds = restMax,
-                        rirMin = rirMin, rirMax = rirMax, unilateral = unilateral),
+                        maxHoldSeconds = maxHold.takeIf { timed },
+                        restMinSeconds = if (defaultRest) WorkoutExecution.defaultRest(entry.exerciseId) else restMin,
+                        restMaxSeconds = if (defaultRest) WorkoutExecution.defaultRest(entry.exerciseId) else restMax,
+                        rirMin = rirMin, rirMax = rirMax, unilateral = unilateral, useDefaultRest = defaultRest),
                     isMonthlyBenchmark = benchmark, skipIfShoulderOrElbowDiscomfort = discomfort,
                 ))
             }, Modifier.fillMaxWidth(), enabled = !status.busy) { Text("保存训练目标") }

@@ -45,7 +45,8 @@ internal class PlanEditorActions @Inject constructor(private val plans: Training
             } else {
                 ExerciseTarget(exercise.recommendedSets?.coerceIn(1, 8) ?: 3, minReps = 8, maxReps = 12, restMinSeconds = 90)
             }
-            return default.copy(unilateral = exercise.unilateral ?: default.unilateral)
+            return WorkoutExecution.defaultTarget(exercise.id,
+                default.copy(unilateral = exercise.unilateral ?: (default.unilateral || WorkoutExecution.knownUnilateral(exercise.id))))
         }
     }
 }

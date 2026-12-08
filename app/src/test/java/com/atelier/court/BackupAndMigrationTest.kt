@@ -1,5 +1,6 @@
 package com.atelier.court
 
+import android.database.Cursor
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.atelier.court.data.BackupCodec
 import com.atelier.court.data.BackupMerge
@@ -73,7 +74,8 @@ class BackupAndMigrationTest {
         val preAtlasJson = BackupCodec.encode(original, BackupFormat.JSON)
             .replace(",\"primaryMuscles\":[],\"secondaryMuscles\":[],\"unilateral\":null,\"corrections\":\"\"", "")
         assertEquals(original, BackupCodec.decode(preAtlasJson, BackupFormat.JSON))
-        val columns = setOf("primaryMuscles", "secondaryMuscles", "unilateral", "corrections")
+        val columns = setOf("primaryMuscles", "secondaryMuscles", "unilateral", "corrections",
+            "scoopPowderGrams", "scoopProteinGrams", "pendingPresentation")
         val csv = BackupCodec.encode(original, BackupFormat.CSV)
         val header = csv.lineSequence().first().split(',')
         val preAtlasCsv = csv.lineSequence().filter { it.isNotEmpty() }.joinToString("\n") { line ->
@@ -115,6 +117,72 @@ class BackupAndMigrationTest {
                     assertEquals("[]", rows.getString(4))
                     assertNull(rows.getObject(5))
                     assertEquals("", rows.getString(6))
+                }
+            }
+        }
+    }
+
+    @Test fun phase5MigrationPreservesUnlocksAndMovesConflictingCustomArchiveNumbers() {
+        DriverManager.getConnection("jdbc:sqlite::memory:").use { connection ->
+            connection.createStatement().use { sql ->
+                sql.execute("PRAGMA foreign_keys = ON")
+                sql.execute("CREATE TABLE protein_config (id INTEGER PRIMARY KEY)")
+                sql.execute("INSERT INTO protein_config VALUES (1)")
+                sql.execute("""
+                    CREATE TABLE medals (id TEXT PRIMARY KEY, archiveNumber INTEGER UNIQUE NOT NULL, name TEXT NOT NULL,
+                    description TEXT NOT NULL, rule TEXT NOT NULL, threshold INTEGER NOT NULL, emblem TEXT NOT NULL,
+                    isBuiltIn INTEGER NOT NULL, isArchived INTEGER NOT NULL)
+                """)
+                sql.execute("INSERT INTO medals VALUES ('cornerstone', 7, '基石刻痕', '旧规则', 'BENCHMARK_MONTHS', 2, 'STONE', 1, 0)")
+                sql.execute("INSERT INTO medals VALUES ('custom', 13, '自铸', '自定', 'CUSTOM', 1, 'DOT', 0, 0)")
+                sql.execute("CREATE TABLE medal_unlocks (medalId TEXT PRIMARY KEY REFERENCES medals(id), unlockedAtEpochMs INTEGER)")
+                sql.execute("INSERT INTO medal_unlocks VALUES ('cornerstone', 123)")
+                sql.execute("INSERT INTO medal_unlocks VALUES ('custom', 234)")
+                val database = Proxy.newProxyInstance(SupportSQLiteDatabase::class.java.classLoader,
+                    arrayOf(SupportSQLiteDatabase::class.java)) { _, method, args ->
+                    val statement = args!![0] as String
+                    when (method.name) {
+                        "execSQL" -> {
+                            if (args.size == 1) sql.execute(statement)
+                            else connection.prepareStatement(statement).use { cmd ->
+                                (args[1] as Array<*>).forEachIndexed { i, value -> cmd.setObject(i + 1, value) }
+                                cmd.execute()
+                            }
+                            null
+                        }
+                        "query" -> {
+                            val result = sql.executeQuery(statement)
+                            Proxy.newProxyInstance(Cursor::class.java.classLoader, arrayOf(Cursor::class.java)) { _, fetch, a ->
+                                when (fetch.name) {
+                                    "moveToFirst", "moveToNext" -> result.next()
+                                    "getInt" -> result.getInt((a!![0] as Int) + 1)
+                                    "getString" -> result.getString((a!![0] as Int) + 1)
+                                    "close" -> result.close()
+                                    else -> error(fetch.name)
+                                }
+                            }
+                        }
+                        else -> error(method.name)
+                    }
+                } as SupportSQLiteDatabase
+                migrate5To6.migrate(database)
+                sql.executeQuery("SELECT COUNT(*) FROM medals WHERE archiveNumber BETWEEN 1 AND 21").use {
+                    assertTrue(it.next()); assertEquals(21, it.getInt(1))
+                }
+                sql.executeQuery("""
+                    SELECT archiveNumber, rule, unlockedAtEpochMs, pendingPresentation
+                    FROM medals JOIN medal_unlocks ON medalId = id ORDER BY archiveNumber
+                """).use {
+                    assertTrue(it.next()); assertEquals(3, it.getInt(1))
+                    assertEquals("WEIGHTED_EXERCISE_MONTHS", it.getString(2))
+                    assertEquals(123L, it.getLong(3)); assertEquals(0, it.getInt(4))
+                    assertTrue(it.next()); assertTrue(it.getInt(1) > 21)
+                    assertEquals(234L, it.getLong(3)); assertEquals(0, it.getInt(4))
+                }
+                sql.executeQuery("SELECT scoopPowderGrams, scoopProteinGrams FROM protein_config").use {
+                    assertTrue(it.next())
+                    assertEquals(30.0, it.getDouble(1), 0.0)
+                    assertEquals(22.5, it.getDouble(2), 0.0)
                 }
             }
         }

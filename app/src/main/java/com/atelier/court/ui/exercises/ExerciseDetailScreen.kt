@@ -191,7 +191,7 @@ internal fun ExerciseDetailScreen(
 }
 
 @Composable
-private fun LearningViewer(
+internal fun LearningViewer(
     exercise: ExerciseEntity,
     media: List<ExerciseMediaEntity>,
     youtube: List<ExerciseMediaEntity>,

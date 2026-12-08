@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.atelier.court.domain.grams
 import com.atelier.court.data.local.ProteinSlot
 import com.atelier.court.ui.theme.AtelierTheme
 
@@ -29,22 +30,25 @@ fun ProteinTrackingBar(
     slotGrams: Map<ProteinSlot, Int> = DefaultProteinSlots,
     targetMinGrams: Int = 110,
     targetMaxGrams: Int = 125,
+    totalOverride: Double? = null,
 ) {
     val result = evaluateProteinTracking(checkedSlots, slotGrams, targetMinGrams, targetMaxGrams)
     val colors = AtelierTheme.colors
     val type = AtelierTheme.typography
-    val indicator = if (result.reachedMinimum) colors.sage else colors.ochre
+    val total = totalOverride ?: result.totalGrams.toDouble()
+    val reached = total >= targetMinGrams
+    val indicator = if (reached) colors.sage else colors.ochre
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("${result.totalGrams} g", color = if (result.reachedMinimum) colors.sage else colors.ink, style = type.number)
-        val status = when (result.status) {
-            ProteinTargetStatus.BELOW -> "今日目标"
-            ProteinTargetStatus.IN_RANGE -> "已达目标"
-            ProteinTargetStatus.ABOVE -> "已超过目标区间"
+        Text("${grams(total)} g", color = if (reached) colors.sage else colors.ink, style = type.number)
+        val status = when {
+            total < targetMinGrams -> "今日目标"
+            total <= targetMaxGrams -> "已达目标"
+            else -> "已超过目标区间"
         }
         Text("$status · $targetMinGrams–$targetMaxGrams g", color = colors.secondaryInk, style = type.label)
         Row(
             Modifier.fillMaxWidth().semantics {
-                progressBarRangeInfo = ProgressBarRangeInfo(result.progress, 0f..1f)
+                progressBarRangeInfo = ProgressBarRangeInfo((total / targetMinGrams).toFloat().coerceIn(0f, 1f), 0f..1f)
             },
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {

@@ -3,6 +3,10 @@ package com.atelier.court.domain
 import com.atelier.court.data.local.*
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.Instant
+import java.time.YearMonth
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import javax.inject.Inject
 
@@ -16,6 +20,8 @@ data class HonorHistory(
     val activePlan: TrainingPlanEntity?,
     val strengthDays: Set<String>,
     val customizationId: String?,
+    val activitySince: LocalDate? = null,
+    val zone: ZoneId = ZoneId.systemDefault(),
 )
 
 data class MedalAward(val medal: MedalEntity, val qualifyingRecordId: String)
@@ -45,6 +51,13 @@ internal class HonorEvidence(private val history: HonorHistory, private val asOf
         .sortedWith(compareBy({ it.localDate }, { it.startedAtEpochMs }, { it.id }))
     val reviews = history.weekly.filter { it.weekStart <= asOf && it.completedAtEpochMs != null }
     val records: Map<String, Int> by lazy { personalRecords() }
+    private val workingBySession by lazy { WorkoutExecution.workingSets(history.sets).groupBy { it.sessionId } }
+    val shred get() = warmups.filter { "shooting_practice" !in it.completedDrillIds }
+    private val firstTracked get() = listOfNotNull(history.activitySince, completed.firstOrNull()?.localDate,
+        warmups.firstOrNull()?.localDate, history.protein.minOfOrNull { it.localDate }).minOrNull()
+    private val lastStrength get() = completed.lastOrNull()?.localDate
+    private val lastBasketball get() = listOfNotNull(warmups.lastOrNull()?.localDate,
+        reviews.filter { it.intenseBasketballGames > 0 }.maxOfOrNull { it.weekStart.plusDays(6).coerceAtMost(asOf) }).maxOrNull()
 
     fun qualifies(medal: MedalEntity): String? = when (medal.rule) {
         MedalRule.FIRST_STRENGTH_SESSION, MedalRule.STRENGTH_SESSION_COUNT ->
@@ -57,9 +70,10 @@ internal class HonorEvidence(private val history: HonorHistory, private val asOf
                 ?.key?.toString()
         }
         MedalRule.PROTEIN_STREAK -> streak(protein.map { it.localDate }, 1, medal.threshold)
-        MedalRule.SHRED_COMPLETIONS -> warmups.getOrNull(medal.threshold - 1)?.id
+        MedalRule.SHRED_COMPLETIONS -> shred.getOrNull(medal.threshold - 1)?.id
         MedalRule.SWAP_COMPLETION -> {
-            val swapped = history.sets.filter { it.swapRuleId != null && it.setType == SetType.WORKING &&
+            val swapped = history.sets.filter { (it.swapRuleId != null || it.originalExerciseId != null) &&
+                it.setType == SetType.WORKING &&
                 it.completedAtEpochMs != null && !it.isSkipped }.mapTo(mutableSetOf()) { it.sessionId }
             completed.firstOrNull { it.id in swapped }?.id
         }
@@ -72,7 +86,52 @@ internal class HonorEvidence(private val history: HonorHistory, private val asOf
         }
         MedalRule.WEEKLY_REVIEW_STREAK -> streak(reviews.map { it.weekStart }, 7, medal.threshold)
         MedalRule.CUSTOM_PLAN_OR_EXERCISE -> history.customizationId
+        MedalRule.WEIGHTED_EXERCISE_MONTHS -> weightedMonths(medal.threshold)
+        MedalRule.SESSION_TONNAGE -> completed.firstOrNull {
+            WorkoutExecution.tonnage(workingBySession[it.id].orEmpty()) >= medal.threshold
+        }?.id
+        MedalRule.BENCH_REPS -> repChallenge(WorkoutExecution.benchIds, medal.threshold)
+        MedalRule.SQUAT_REPS -> repChallenge(WorkoutExecution.squatIds, medal.threshold)
+        MedalRule.DEADLIFT_REPS -> repChallenge(WorkoutExecution.deadliftIds, medal.threshold)
+        MedalRule.LATE_TRAINING -> completed.firstOrNull { session ->
+            session.finishedAtEpochMs?.let { Instant.ofEpochMilli(it).atZone(history.zone).hour >= medal.threshold } == true
+        }?.id
+        MedalRule.STRENGTH_INACTIVITY -> inactivity(lastStrength, medal.threshold)
+        MedalRule.FULL_INACTIVITY -> inactivity(listOfNotNull(lastStrength, shred.lastOrNull()?.localDate).maxOrNull(), medal.threshold)
+        MedalRule.COURT_ONLY_STREAK -> inactivity(lastStrength, medal.threshold)?.takeIf {
+            lastBasketball?.let { date -> date >= asOf.minusDays(medal.threshold.toLong() - 1) &&
+                lastStrength?.let { date <= it } != true } == true
+        }
+        MedalRule.TRAINING_RETURN -> completed.zipWithNext().firstOrNull { (previous, next) ->
+            ChronoUnit.DAYS.between(previous.localDate, next.localDate) > medal.threshold
+        }?.second?.id
         MedalRule.CUSTOM -> null
+    }
+
+    private fun inactivity(last: LocalDate?, days: Int): String? {
+        val anchor = last ?: firstTracked ?: return null
+        return asOf.toString().takeIf { ChronoUnit.DAYS.between(anchor, asOf) >= days }
+    }
+
+    private fun repChallenge(ids: Set<String>, count: Int) = completed.firstOrNull {
+        workingBySession[it.id].orEmpty().filter { set -> set.exerciseId in ids }
+            .sumOf { set -> (set.reps ?: 0).toLong() } >= count
+    }?.id
+
+    private fun weightedMonths(count: Int): String? {
+        val sessions = completed.associateBy { it.id }
+        val weighted = workingBySession.values.flatten().filter { it.sessionId in sessions && (it.weightKg ?: 0.0) > 0.0 }
+        for ((_, sets) in weighted.groupBy { it.exerciseId }) {
+            val byMonth = sets.map { sessions.getValue(it.sessionId).localDate }.groupBy { YearMonth.from(it) }.toSortedMap()
+            var previous: YearMonth? = null
+            var streak = 0
+            for ((month, dates) in byMonth) {
+                streak = if (previous?.plusMonths(1) == month) streak + 1 else 1
+                if (streak >= count) return dates.min().toString()
+                previous = month
+            }
+        }
+        return null
     }
 
     private fun personalRecords(): Map<String, Int> {
@@ -147,7 +206,7 @@ internal object SparkRules {
         return buildList {
             evidence.completed.forEach { add(credit(SparkEvent.STRENGTH_COMPLETED, it.id, it.finishedAtEpochMs ?: now)) }
             evidence.protein.forEach { add(credit(SparkEvent.PROTEIN_TARGET_MET, it.localDate.toString(), now)) }
-            evidence.warmups.forEach { add(credit(SparkEvent.SHRED_COMPLETED, it.id, it.completedAtEpochMs ?: now)) }
+            evidence.shred.forEach { add(credit(SparkEvent.SHRED_COMPLETED, it.id, it.completedAtEpochMs ?: now)) }
             evidence.reviews.forEach { add(credit(SparkEvent.WEEKLY_REVIEW, it.weekStart.toString(), it.completedAtEpochMs ?: now)) }
             evidence.records.forEach { (session, count) -> add(credit(SparkEvent.PERSONAL_RECORD, session, now, count)) }
             medals.forEach { add(credit(SparkEvent.MEDAL_UNLOCKED, it.medal.id, now)) }

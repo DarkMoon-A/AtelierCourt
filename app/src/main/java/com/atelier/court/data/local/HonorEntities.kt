@@ -33,6 +33,7 @@ data class MedalUnlockEntity(
     @PrimaryKey val medalId: String,
     val unlockedAtEpochMs: Long,
     val qualifyingRecordId: String? = null,
+    @ColumnInfo(defaultValue = "0") val pendingPresentation: Boolean = false,
 )
 
 @Entity(

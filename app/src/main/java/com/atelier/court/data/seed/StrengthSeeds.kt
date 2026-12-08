@@ -40,6 +40,7 @@ internal object StrengthSeeds {
         strength("triceps_pushdown", "绳索下压（直杆）", CABLE, "肱三头肌", "上臂靠近身体，平稳伸直肘部。", A),
         strength("overhead_cable_extension", "绳索过头臂屈伸（直杆／曲杆）", CABLE, "肱三头肌长头", "上臂保持上举，屈肘至舒适拉伸位后伸肘。", S_PLUS),
 
+        strength("barbell_deadlift", "杠铃硬拉", BARBELL, "臀大肌、腘绳肌、竖脊肌", "杠靠近小腿，建立躯干张力后推地站起，保持杠贴近身体。"),
         strength("barbell_squat", "杠铃深蹲", BARBELL, "股四头肌、臀大肌", "调好安全杠，躯干撑稳，保持全脚掌着地。"),
         strength("goblet_squat", "哑铃杯式深蹲", DUMBBELL, "股四头肌、臀大肌", "哑铃抱在胸前，脚掌压实，膝盖沿脚尖方向屈伸。", B),
         strength("incline_db_chest_supported_row", "上斜凳胸托哑铃划船", DUMBBELL, "上背、背阔肌", "胸贴上斜凳，肘向后划，保持颈部自然。"),

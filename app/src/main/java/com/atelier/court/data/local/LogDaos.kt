@@ -70,6 +70,22 @@ interface SetLogDao {
     )
     fun observeForSession(sessionId: String): Flow<List<SetLogEntity>>
 
+    @Query("""
+        SELECT entry.* FROM set_logs entry JOIN workout_sessions ws ON ws.id = entry.sessionId
+        WHERE ws.localDate BETWEEN :from AND :through AND ws.status = 'COMPLETED' AND entry.isWarmup = 0
+        ORDER BY ws.startedAtEpochMs, entry.exercisePosition, entry.setNumber, entry.side
+    """)
+    fun observeWorkingHistory(from: LocalDate, through: LocalDate): Flow<List<SetLogEntity>>
+
+    @Query("""
+        SELECT entry.* FROM set_logs entry JOIN workout_sessions ws ON ws.id = entry.sessionId
+        WHERE ws.status = 'COMPLETED' AND ws.id != :sessionId AND entry.isWarmup = 0
+          AND entry.isSkipped = 0 AND entry.completedAtEpochMs IS NOT NULL
+          AND entry.exerciseId IN (SELECT exerciseId FROM set_logs WHERE sessionId = :sessionId)
+        ORDER BY ws.startedAtEpochMs DESC, ws.id, entry.setNumber, entry.side
+    """)
+    suspend fun previousWorkingSets(sessionId: String): List<SetLogEntity>
+
     @Upsert suspend fun upsert(log: SetLogEntity)
     @Upsert suspend fun upsertAll(logs: List<SetLogEntity>)
 
@@ -82,6 +98,9 @@ interface ProteinConfigDao {
     @Query("SELECT * FROM protein_config WHERE id = 1")
     fun observeConfig(): Flow<ProteinConfigEntity?>
 
+    @Query("SELECT * FROM protein_config WHERE id = 1")
+    suspend fun find(): ProteinConfigEntity?
+
     @Upsert suspend fun upsert(config: ProteinConfigEntity)
 }
 
@@ -89,6 +108,9 @@ interface ProteinConfigDao {
 interface ProteinDailyLogDao {
     @Query("SELECT * FROM protein_daily_logs WHERE localDate BETWEEN :from AND :through ORDER BY localDate DESC")
     fun observeInPeriod(from: LocalDate, through: LocalDate): Flow<List<ProteinDailyLogEntity>>
+
+    @Query("SELECT * FROM protein_daily_logs WHERE localDate = :date")
+    suspend fun find(date: LocalDate): ProteinDailyLogEntity?
 
     @Upsert suspend fun upsert(log: ProteinDailyLogEntity)
 }

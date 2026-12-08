@@ -24,7 +24,12 @@ internal class TrainingRepository @Inject constructor(
     override suspend fun prepare() = withContext(Dispatchers.IO) {
         database.withTransaction {
             // The retained plan row is the marker, including after a user archives it.
-            if (database.trainingPlans().findById(PlanSeeds.DEFAULT_PLAN_ID) != null) return@withTransaction
+            if (database.trainingPlans().findById(PlanSeeds.DEFAULT_PLAN_ID) != null) {
+                if (database.exercises().findById("barbell_deadlift") == null) {
+                    database.exercises().upsertAll(StrengthSeeds.exercises.filter { it.id == "barbell_deadlift" })
+                }
+                return@withTransaction
+            }
 
             val exercises = StrengthSeeds.exercises + CourtSeeds.warmup + CourtSeeds.shooting
             val exerciseIds = exercises.mapTo(mutableSetOf()) { it.id }

@@ -87,7 +87,7 @@ fun ExerciseDemoViewer(
     youtubeTitle: String = "投篮基本功 · 分段教学",
 ) {
     var mode by rememberSaveable { mutableStateOf(DemoMode.TEMPO) }
-    val activeMode = mode.takeIf { it in availableModes } ?: DemoMode.TEMPO
+    val activeMode = mode.takeIf { it in availableModes } ?: availableModes.firstOrNull() ?: DemoMode.TEMPO
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (availableModes.size > 1) {
             Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {

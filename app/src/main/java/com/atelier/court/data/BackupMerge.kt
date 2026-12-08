@@ -4,6 +4,7 @@ import com.atelier.court.data.local.*
 import com.atelier.court.domain.BACKUP_VERSION
 import com.atelier.court.domain.BackupSnapshot
 import com.atelier.court.domain.PlanRules
+import com.atelier.court.domain.ProteinScoop
 import com.atelier.court.domain.SparkRules
 
 internal object BackupMerge {
@@ -83,9 +84,13 @@ internal object BackupMerge {
             PlanRules.validate(set.targetSnapshot)
         }
         require(data.proteinConfig.all { it.id == 1 && it.targetMinGrams in 1..it.targetMaxGrams })
+        data.proteinConfig.forEach { ProteinScoop(it.scoopPowderGrams, it.scoopProteinGrams) }
         require(data.proteinDailyLogs.all { log ->
             log.targetMinGramsSnapshot in 1..log.targetMaxGramsSnapshot &&
-                log.meals.all { it.grams.isFinite() && it.grams >= 0 }
+                log.meals.all { meal ->
+                    listOf(meal.grams, meal.carbsGrams, meal.fatGrams).all { it.isFinite() && it >= 0 } &&
+                        meal.kcal >= 0 && meal.waterMl >= 0
+                }
         })
         require(data.monthlyReviews.all { it.benchmarkExerciseId == null || it.benchmarkExerciseId in exercises })
         requireUnique(data.medals) { it.archiveNumber }

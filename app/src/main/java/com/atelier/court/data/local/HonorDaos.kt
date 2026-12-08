@@ -15,6 +15,9 @@ interface MedalDao {
     @Query("SELECT * FROM medals WHERE isArchived = 0 ORDER BY archiveNumber")
     fun observeCatalog(): Flow<List<MedalEntity>>
 
+    @Query("SELECT MAX(COALESCE(MAX(archiveNumber), 0), 21) + 1 FROM medals")
+    suspend fun nextArchiveNumber(): Int
+
     @Upsert suspend fun upsert(medal: MedalEntity)
     @Upsert suspend fun upsertAll(medals: List<MedalEntity>)
 
@@ -26,6 +29,9 @@ interface MedalDao {
 interface MedalUnlockDao {
     @Query("SELECT * FROM medal_unlocks ORDER BY unlockedAtEpochMs DESC, medalId")
     fun observeAll(): Flow<List<MedalUnlockEntity>>
+
+    @Query("UPDATE medal_unlocks SET pendingPresentation = 0 WHERE medalId = :id")
+    suspend fun acknowledge(id: String)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(unlock: MedalUnlockEntity): Long

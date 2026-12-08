@@ -1,6 +1,10 @@
 package com.atelier.court.data
 
+import android.content.Context
 import androidx.room.withTransaction
+import dagger.hilt.android.qualifiers.ApplicationContext
+import java.time.Instant
+import java.time.ZoneId
 import com.atelier.court.data.local.*
 import com.atelier.court.data.seed.PlanSeeds
 import com.atelier.court.domain.*
@@ -13,6 +17,7 @@ internal class RoomHonors @Inject constructor(
     private val db: AtelierCourtDatabase,
     private val catalog: TrainingCatalog,
     private val evaluator: MedalEvaluatorUseCase,
+    @ApplicationContext private val context: Context,
 ) : HonorsRepository {
     override suspend fun evaluate(now: Long, asOf: LocalDate) = transaction { evaluateInTransaction(now, asOf) }
 
@@ -25,10 +30,10 @@ internal class RoomHonors @Inject constructor(
             read.workoutSessions(), read.setLogs(), read.proteinDailyLogs(), read.basketballWarmups(),
             read.weeklyReviews(), read.monthlyReviews(), active,
             days.filter { it.kind == PlanDayKind.STRENGTH }.mapTo(mutableSetOf()) { it.id },
-            customizationId(plans),
+            customizationId(plans), activitySince = trackingStart(),
         )
         val awarded = evaluator(read.medals(), read.medalUnlocks().mapTo(mutableSetOf()) { it.medalId }, history, asOf)
-            .filter { db.medalUnlocks().insert(MedalUnlockEntity(it.medal.id, now, it.qualifyingRecordId)) != -1L }
+            .filter { db.medalUnlocks().insert(MedalUnlockEntity(it.medal.id, now, it.qualifyingRecordId, pendingPresentation = true)) != -1L }
         for (credit in SparkRules.credits(history, awarded, now, asOf)) db.sparkLedger().insert(credit)
         return awarded
     }
@@ -36,7 +41,7 @@ internal class RoomHonors @Inject constructor(
     override suspend fun unlockCustomMedal(medalId: String, now: Long) = transaction {
         val medal = requireNotNull(db.medals().findById(medalId))
         require(!medal.isBuiltIn && !medal.isArchived && medal.rule == MedalRule.CUSTOM)
-        val awarded = db.medalUnlocks().insert(MedalUnlockEntity(medalId, now)) != -1L
+        val awarded = db.medalUnlocks().insert(MedalUnlockEntity(medalId, now, pendingPresentation = true)) != -1L
         if (awarded) db.sparkLedger().insert(SparkRules.credit(SparkEvent.MEDAL_UNLOCKED, medalId, now))
         awarded
     }
@@ -55,6 +60,12 @@ internal class RoomHonors @Inject constructor(
             costSnapshot = reward.cost, redeemedAtEpochMs = now, requestId = requestId)
         redemption.copy(receiptNumber = db.rewardRedemptions().insert(redemption))
     }
+
+    @Suppress("DEPRECATION")
+    private fun trackingStart(): LocalDate? = runCatching {
+        val installed = context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
+        Instant.ofEpochMilli(installed).atZone(ZoneId.systemDefault()).toLocalDate()
+    }.getOrNull()
 
     private suspend fun readBalance() = SparkBalance(db.sparkLedger().totalEarned(), db.rewardRedemptions().totalRedeemed())
 

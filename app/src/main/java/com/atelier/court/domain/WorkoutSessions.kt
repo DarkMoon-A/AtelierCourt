@@ -19,6 +19,9 @@ interface WorkoutSessions {
     suspend fun resume(): ActiveWorkout?
     suspend fun start(dayId: String, date: LocalDate, now: Long, alternativeEntryIds: Set<String> = emptySet()): ActiveWorkout
     suspend fun saveSet(sessionId: String, setId: String, input: SetInput, now: Long): SetLogEntity
+    suspend fun saveGroup(sessionId: String, setId: String, input: SetInput, now: Long): List<SetLogEntity>
+    suspend fun removeWarmupGroup(sessionId: String, setId: String, now: Long)
+    suspend fun swapPlannedAlternative(sessionId: String, position: Int, now: Long)
     suspend fun addWarmup(sessionId: String, exercisePosition: Int, now: Long): List<SetLogEntity>
     suspend fun removeWarmup(sessionId: String, setId: String, now: Long)
     suspend fun skipForDiscomfort(sessionId: String, exercisePosition: Int, skip: Boolean, now: Long)
@@ -46,7 +49,7 @@ internal object WorkoutRules {
         require(input.reps?.let { it >= 0 } != false)
         require(input.holdSeconds?.let { it >= 0 } != false)
         require(input.rirValue?.let { it >= 0 } != false)
-        val timed = set.setType == SetType.WORKING && set.targetSnapshot.minHoldSeconds != null
+        val timed = set.targetSnapshot.minHoldSeconds != null
         val repsComplete = (input.reps ?: 0) > 0
         val holdComplete = (input.holdSeconds ?: 0) > 0
         if (input.completed) require(when {

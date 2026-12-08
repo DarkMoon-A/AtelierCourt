@@ -13,6 +13,7 @@ import com.atelier.court.data.RoomWorkoutSessions
 import com.atelier.court.data.local.AtelierCourtDatabase
 import com.atelier.court.data.local.migrate3To4
 import com.atelier.court.data.local.migrate4To5
+import com.atelier.court.data.local.migrate5To6
 import com.atelier.court.domain.TrainingCatalog
 import com.atelier.court.domain.EquipmentSwaps
 import com.atelier.court.domain.ExerciseCatalog
@@ -40,7 +41,7 @@ internal object DatabaseModule {
         Room.databaseBuilder(context, AtelierCourtDatabase::class.java, "atelier_court.db")
             .setQueryExecutor(Dispatchers.IO.asExecutor())
             .setTransactionExecutor(Dispatchers.IO.asExecutor())
-            .addMigrations(migrate3To4, migrate4To5)
+            .addMigrations(migrate3To4, migrate4To5, migrate5To6)
             .build()
 }
 

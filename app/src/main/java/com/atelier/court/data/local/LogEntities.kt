@@ -83,6 +83,8 @@ data class ProteinConfigEntity(
     val guidance: String = "",
     @ColumnInfo(defaultValue = "0") val snackReminderEnabled: Boolean = false,
     val snackReminderMinute: Int? = null,
+    @ColumnInfo(defaultValue = "30.0") val scoopPowderGrams: Double = 30.0,
+    @ColumnInfo(defaultValue = "22.5") val scoopProteinGrams: Double = 22.5,
 )
 
 @Entity(tableName = "protein_daily_logs")

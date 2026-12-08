@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -39,6 +40,10 @@ fun CourtEdgeFlashOverlay(trigger: Int, modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val alpha = opacity.value
         if (alpha <= 0f) return@Canvas
+        val glow = 9.dp.toPx()
+        drawRect(Color(0xFFC82235), Offset(glow / 2, glow / 2),
+            Size((size.width - glow).coerceAtLeast(0f), (size.height - glow).coerceAtLeast(0f)),
+            alpha = alpha * 0.22f, style = Stroke(glow))
         val stroke = 1.5.dp.toPx()
         drawRect(orange, Offset(stroke / 2, stroke / 2),
             Size((size.width - stroke).coerceAtLeast(0f), (size.height - stroke).coerceAtLeast(0f)),
@@ -55,7 +60,7 @@ fun deliverTimerHaptic(context: Context, fallback: HapticFeedback, alert: TimerA
         }
         if (vibrator?.hasVibrator() == true) {
             val effect = when (alert) {
-                TimerAlert.SIDE_SWITCH -> VibrationEffect.createOneShot(38, 95)
+                TimerAlert.SIDE_SWITCH, TimerAlert.RIGHT_COMPLETE -> VibrationEffect.createOneShot(38, 95)
                 TimerAlert.REST_COMPLETE -> VibrationEffect.createWaveform(
                     longArrayOf(0, 45, 70, 65), intArrayOf(0, 105, 0, 150), -1,
                 )

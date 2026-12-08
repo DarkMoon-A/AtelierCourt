@@ -10,6 +10,17 @@ import androidx.compose.ui.unit.dp
 import com.atelier.court.ui.theme.InkPrimary
 
 object AtelierIcons {
+    val Today = icon("Today") {
+        moveTo(3f, 11f); lineTo(12f, 3.5f); lineTo(21f, 11f)
+        moveTo(5.5f, 9.5f); lineTo(5.5f, 20f); lineTo(18.5f, 20f); lineTo(18.5f, 9.5f)
+    }
+    val Nutrition = icon("Nutrition") {
+        moveTo(12f, 3f); curveTo(10f, 6f, 5f, 11f, 5f, 14.5f)
+        curveTo(5f, 18.5f, 8f, 21f, 12f, 21f)
+        curveTo(16f, 21f, 19f, 18.5f, 19f, 14.5f)
+        curveTo(19f, 11f, 14f, 6f, 12f, 3f)
+        close()
+    }
     val Play = icon("Play") {
         moveTo(8f, 5f)
         lineTo(19f, 12f)

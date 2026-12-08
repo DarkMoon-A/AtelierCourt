@@ -2,9 +2,10 @@ package com.atelier.court.ui.components
 
 enum class RestTimerMode { REGULAR, UNILATERAL }
 enum class TimerStage { LEFT_SIDE, SWITCH_CUE, RIGHT_SIDE, REST, FINISHED }
-enum class TimerAlert { SIDE_SWITCH, REST_COMPLETE }
+enum class TimerAlert { SIDE_SWITCH, RIGHT_COMPLETE, REST_COMPLETE }
 enum class TimerAction { START, TOGGLE_PAUSE, TICK, MINUS_15, PLUS_15, ADVANCE }
 
+@ConsistentCopyVisibility
 data class RestTimerState internal constructor(
     val mode: RestTimerMode,
     val stage: TimerStage,
@@ -14,6 +15,8 @@ data class RestTimerState internal constructor(
     internal val sideSeconds: Int?,
     internal val restSeconds: Int,
     internal val switchCueSeconds: Int,
+    internal val autoRest: Boolean = true,
+    internal val notifyRight: Boolean = false,
 ) {
     val progress: Float
         get() = if (remainingSeconds == null || durationSeconds == null || durationSeconds == 0) {
@@ -29,12 +32,13 @@ data class RestTimerState internal constructor(
         }
 
         // A null side duration denotes a rep-based side, completed by ADVANCE.
-        fun unilateral(sideSeconds: Int?, restSeconds: Int, switchCueSeconds: Int = 1): RestTimerState {
+        fun unilateral(sideSeconds: Int?, restSeconds: Int, switchCueSeconds: Int = 1,
+            autoRest: Boolean = true, notifyRight: Boolean = false): RestTimerState {
             require(sideSeconds == null || sideSeconds > 0)
             require(restSeconds > 0 && switchCueSeconds >= 0)
             return RestTimerState(
                 RestTimerMode.UNILATERAL, TimerStage.LEFT_SIDE, sideSeconds, sideSeconds,
-                false, sideSeconds, restSeconds, switchCueSeconds,
+                false, sideSeconds, restSeconds, switchCueSeconds, autoRest, notifyRight,
             )
         }
     }
@@ -77,7 +81,11 @@ object RestTimerReducer {
                 TimerAlert.SIDE_SWITCH,
             )
             TimerStage.SWITCH_CUE -> TimerTransition(enter(TimerStage.RIGHT_SIDE, state.sideSeconds))
-            TimerStage.RIGHT_SIDE -> TimerTransition(enter(TimerStage.REST, state.restSeconds))
+            TimerStage.RIGHT_SIDE -> TimerTransition(
+                if (state.autoRest) enter(TimerStage.REST, state.restSeconds)
+                else state.copy(stage = TimerStage.FINISHED, remainingSeconds = 0, isRunning = false),
+                if (state.notifyRight) TimerAlert.RIGHT_COMPLETE else null,
+            )
             TimerStage.REST -> TimerTransition(
                 state.copy(stage = TimerStage.FINISHED, remainingSeconds = 0, isRunning = false),
                 TimerAlert.REST_COMPLETE,

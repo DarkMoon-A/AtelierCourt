@@ -65,6 +65,7 @@ data class ExerciseTarget(
     val rirMax: Int = 3,
     val unilateral: Boolean = false,
     val startingWeightKg: Double? = null,
+    val useDefaultRest: Boolean? = null,
 )
 
 @Serializable
@@ -90,12 +91,18 @@ data class ProteinMeal(
 )
 
 @Serializable
-data class LoggedProteinMeal(val slot: ProteinSlot, val grams: Double, val note: String = "")
+data class LoggedProteinMeal(
+    val slot: ProteinSlot, val grams: Double, val note: String = "",
+    val foodId: String? = null, val entryId: String? = null,
+    val carbsGrams: Double = 0.0, val fatGrams: Double = 0.0, val kcal: Int = 0, val waterMl: Int = 0,
+)
 
 enum class MedalRule {
     FIRST_STRENGTH_SESSION, FIRST_PERSONAL_RECORD, FULL_PLAN_WEEK, PROTEIN_STREAK,
     SHRED_COMPLETIONS, SWAP_COMPLETION, BENCHMARK_MONTHS, STRENGTH_AND_BASKETBALL_WEEK,
     WEEKLY_REVIEW_STREAK, STRENGTH_SESSION_COUNT, CUSTOM_PLAN_OR_EXERCISE, CUSTOM,
+    WEIGHTED_EXERCISE_MONTHS, SESSION_TONNAGE, BENCH_REPS, SQUAT_REPS, DEADLIFT_REPS,
+    COURT_ONLY_STREAK, LATE_TRAINING, STRENGTH_INACTIVITY, FULL_INACTIVITY, TRAINING_RETURN,
 }
 
 enum class MedalEmblem {

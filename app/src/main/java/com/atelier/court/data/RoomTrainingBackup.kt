@@ -2,6 +2,7 @@ package com.atelier.court.data
 
 import androidx.room.withTransaction
 import com.atelier.court.data.local.AtelierCourtDatabase
+import com.atelier.court.data.seed.ProgressSeeds
 import com.atelier.court.domain.BACKUP_VERSION
 import com.atelier.court.domain.BackupFormat
 import com.atelier.court.domain.BackupSnapshot
@@ -30,7 +31,20 @@ internal class RoomTrainingBackup @Inject constructor(
         catalog.prepare()
         db.withTransaction {
             val local = snapshot()
-            val restored = BackupMerge.merge(local, imported)
+            val byId = local.medals.associateBy { it.id }
+            val occupied = local.medals.mapTo(mutableSetOf()) { it.archiveNumber }
+            val builtIn = ProgressSeeds.medals.mapTo(mutableSetOf()) { it.id }
+            val normalized = imported.medals.filterNot { it.id in builtIn }.map { medal ->
+                val localNumber = byId[medal.id]?.archiveNumber
+                val number = localNumber ?: medal.archiveNumber.takeIf { it > 21 && it !in occupied }
+                    ?: ((occupied.maxOrNull() ?: 21) + 1)
+                occupied.add(number)
+                medal.copy(archiveNumber = number)
+            }
+            val restored = BackupMerge.merge(local, imported.copy(
+                medals = normalized,
+                medalUnlocks = imported.medalUnlocks.map { it.copy(pendingPresentation = false) },
+            ))
             save(local, restored)
         }
     }

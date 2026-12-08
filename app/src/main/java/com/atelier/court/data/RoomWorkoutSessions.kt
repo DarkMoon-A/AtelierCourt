@@ -3,7 +3,9 @@ package com.atelier.court.data
 import androidx.room.withTransaction
 import com.atelier.court.data.local.*
 import com.atelier.court.domain.*
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -30,7 +32,7 @@ internal class RoomWorkoutSessions @Inject constructor(
             val alternate = entry.id in alternativeEntryIds
             val id = if (alternate) requireNotNull(entry.alternativeExerciseId) else entry.exerciseId
             val exercise = requireNotNull(db.exercises().findById(id)?.takeUnless { it.isArchived })
-            val target = if (alternate) requireNotNull(entry.alternativeTarget) else entry.target
+            val target = WorkoutExecution.effectiveTarget(id, if (alternate) requireNotNull(entry.alternativeTarget) else entry.target)
             val snapshot = WorkoutExercise(index + 1, id, exercise.name, target,
                 originalExerciseId = entry.exerciseId.takeIf { alternate },
                 note = listOfNotNull(entry.note.takeIf(String::isNotBlank), entry.safetyNote).joinToString("\n"),
@@ -48,6 +50,46 @@ internal class RoomWorkoutSessions @Inject constructor(
         WorkoutRules.updateSet(set, input, now).also {
             db.setLogs().upsert(it)
             touch(session, now)
+        }
+    }
+
+    override suspend fun saveGroup(sessionId: String, setId: String, input: SetInput, now: Long) = write {
+        val session = active(sessionId)
+        val group = groupRows(sessionId, setId)
+        group.map { WorkoutRules.updateSet(it, input.copy(note = it.note), now) }.also {
+            db.setLogs().upsertAll(it)
+            touch(session, now)
+        }
+    }
+
+    override suspend fun removeWarmupGroup(sessionId: String, setId: String, now: Long) = write {
+        val session = active(sessionId)
+        val group = groupRows(sessionId, setId)
+        require(group.all { it.setType == SetType.WARMUP })
+        for (row in group) db.setLogs().remove(row.id)
+        touch(session, now)
+    }
+
+    override suspend fun swapPlannedAlternative(sessionId: String, position: Int, now: Long) = write {
+        val session = active(sessionId)
+        val rows = db.setLogs().listForSession(sessionId).filter { it.exercisePosition == position }
+        val first = rows.first { it.setType == SetType.WORKING }
+        val entry = requireNotNull(first.planDayExerciseIdSnapshot?.let { db.planDayExercises().findById(it) })
+        val nextId = if (first.exerciseId == entry.exerciseId) requireNotNull(entry.alternativeExerciseId) else entry.exerciseId
+        val exercise = requireNotNull(db.exercises().findById(nextId)?.takeUnless { it.isArchived })
+        val planned = if (nextId == entry.exerciseId) entry.target else requireNotNull(entry.alternativeTarget)
+        require(first.swapRuleId == null && rows.all(WorkoutRules::isUntouched)) { "请在记组前切换计划备选动作。" }
+        val replacement = first.toExercise().copy(exerciseId = exercise.id, name = exercise.name,
+            target = WorkoutExecution.effectiveTarget(exercise.id, planned), originalExerciseId = entry.exerciseId.takeIf { nextId != it })
+        for (row in rows) db.setLogs().remove(row.id)
+        db.setLogs().upsertAll(createSets(sessionId, replacement, SetType.WORKING, 1..planned.sets))
+        touch(session, now)
+    }
+
+    private suspend fun groupRows(sessionId: String, setId: String): List<SetLogEntity> {
+        val first = requireNotNull(db.setLogs().findInSession(sessionId, setId))
+        return db.setLogs().listForSession(sessionId).filter {
+            it.exercisePosition == first.exercisePosition && it.setType == first.setType && it.setNumber == first.setNumber
         }
     }
 
@@ -74,8 +116,8 @@ internal class RoomWorkoutSessions @Inject constructor(
     override suspend fun skipForDiscomfort(sessionId: String, exercisePosition: Int, skip: Boolean, now: Long) = write {
         val session = active(sessionId)
         val rows = db.setLogs().listForSession(sessionId)
-            .filter { it.exercisePosition == exercisePosition && it.setType == SetType.WORKING }
-        require(rows.isNotEmpty() && rows.all { it.allowDiscomfortSkip && it.completedAtEpochMs == null })
+            .filter { it.exercisePosition == exercisePosition && it.setType == SetType.WORKING && it.completedAtEpochMs == null }
+        require(rows.isNotEmpty() && rows.all { it.allowDiscomfortSkip })
         db.setLogs().upsertAll(rows.map { it.copy(isSkipped = skip) })
         touch(session, now)
     }
@@ -112,10 +154,17 @@ internal class RoomWorkoutSessions @Inject constructor(
         val affected = rows.filter { it.exercisePosition in result.replacedPositions }
         check(affected.all(WorkoutRules::isUntouched)) { "替换会覆盖已输入的组记录，请先清空相关输入。" }
         for (row in affected) db.setLogs().remove(row.id)
-        val exercise = result.exercise
+        val replacementTarget = if ((rule.isBuiltIn && rule.replacementTarget != null) ||
+            result.exercise.target.useDefaultRest == true && rule.replacementTarget == null
+        ) WorkoutExecution.defaultTarget(replacement.id, result.exercise.target) else result.exercise.target
+        val activeTarget = if (rule.replacementTarget == null) {
+            val unilateral = PlanEditorActions.targetFor(replacement).unilateral
+            replacementTarget.copy(unilateral = unilateral)
+        } else replacementTarget
+        val exercise = result.exercise.copy(target = activeTarget)
         db.setLogs().upsertAll(createSets(sessionId, exercise, SetType.WORKING, 1..exercise.target.sets))
         touch(session, now)
-        return result
+        return result.copy(exercise = exercise)
     }
 
     override suspend fun finish(sessionId: String, now: Long, note: String) = write {
@@ -126,7 +175,7 @@ internal class RoomWorkoutSessions @Inject constructor(
         val time = maxOf(now, existing.lastUpdatedAt)
         existing.copy(status = WorkoutStatus.COMPLETED, finishedAtEpochMs = time, lastUpdatedAt = time, note = note).also {
             db.workoutSessions().upsert(it)
-            honors.evaluateInTransaction(time, existing.localDate)
+            honors.evaluateInTransaction(time, Instant.ofEpochMilli(time).atZone(ZoneId.systemDefault()).toLocalDate())
         }
     }
 
